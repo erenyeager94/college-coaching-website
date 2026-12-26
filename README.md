@@ -4,7 +4,7 @@ A premium, mobile-friendly demo website for coaching institute owners. Built wit
 
 ## Live Demo
 
-https://erenyeager94.github.io/coding/
+https://erenyeager94.github.io/college-coaching-website/
 
 ## Files
 
