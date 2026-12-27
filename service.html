@@ -33,6 +33,39 @@
 <link href="css/mousecursor.css" rel="stylesheet"/>
 <!-- Main Custom Css -->
 <link href="css/custom.css" media="screen" rel="stylesheet"/>
+
+<style>
+/* Courses page visual repair: keep the existing site layout, improve only course cards */
+.page-services{background:#f3f7f6;padding:88px 0 78px}
+.page-services .service-item{
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-height:100%;height:calc(100% - 30px);width:100%;
+  padding:34px 32px 30px;margin:0 0 30px;
+  background:#fff!important;border:1px solid #e3eeea;border-radius:22px;
+  box-shadow:0 12px 34px rgba(13,65,59,.08);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.page-services .service-item:hover{transform:translateY(-7px);border-color:#b8e5d5;box-shadow:0 20px 42px rgba(13,65,59,.13)}
+.page-services .service-item .icon-box{
+  width:68px;height:68px;min-width:68px;border-radius:19px;
+  display:flex;align-items:center;justify-content:center;margin:0 0 24px;
+  background:linear-gradient(135deg,#087f78,#39c879)!important;
+  box-shadow:0 9px 20px rgba(8,127,120,.2);
+}
+.page-services .service-item .icon-box i{font-size:28px;color:#fff}
+.page-services .service-item .service-item-content{margin:0 0 22px;flex:1}
+.page-services .service-item .service-item-content h3{
+  color:#123b3e!important;font-size:22px;line-height:1.35;font-weight:700;margin:0 0 12px;
+}
+.page-services .service-item .service-item-content p{
+  color:#627575!important;font-size:15px;line-height:1.8;margin:0;
+}
+.page-services .service-item .service-btn{margin-top:auto}
+.page-services .service-item .readmore-btn{color:#078b7e;font-size:15px;font-weight:700}
+.page-services .service-item .readmore-btn:hover{color:#064b4b}
+@media(max-width:767px){.page-services{padding:55px 0 40px}.page-services .service-item{padding:28px 24px}}
+</style>
+
 </head>
 <body>
 <!-- Preloader Start -->
@@ -91,7 +124,7 @@
 <div class="service-item wow fadeInUp">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-1.svg"/>
+<i class="fa-solid fa-book-open" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
@@ -113,7 +146,7 @@
 <div class="service-item wow fadeInUp" data-wow-delay="0.2s">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-2.svg"/>
+<i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
@@ -135,7 +168,7 @@
 <div class="service-item wow fadeInUp" data-wow-delay="0.4s">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-3.svg"/>
+<i class="fa-solid fa-compass" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
@@ -157,7 +190,7 @@
 <div class="service-item wow fadeInUp" data-wow-delay="0.6s">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-4.svg"/>
+<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
@@ -179,7 +212,7 @@
 <div class="service-item wow fadeInUp" data-wow-delay="0.8s">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-5.svg"/>
+<i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
@@ -201,7 +234,7 @@
 <div class="service-item wow fadeInUp" data-wow-delay="1s">
 <!-- Icon Box Start -->
 <div class="icon-box">
-<img alt="" src="images/icon-courses-6.svg"/>
+<i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
 </div>
 <!-- Icon Box End -->
 <!-- Service Item Content Start -->
