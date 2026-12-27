@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    Coaching Institute Demo — Colourful Responsive Styles
    Plain CSS. Main brand colour = --primary (customizable).
    ========================================================= */
@@ -104,7 +104,8 @@ h1, h2, h3, h4 { line-height: 1.22; letter-spacing: -0.02em; }
   background: rgba(255, 255, 255, .95); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
-.menu-overlay { display: none; }
+.menu-overlay { display: none; pointer-events:none; }
+body.menu-open { overflow: hidden; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-logo {
@@ -586,19 +587,19 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .site-header { backdrop-filter: none; background: rgba(255,255,255,.98); z-index: 200; }
+  .site-header { backdrop-filter: none; background: rgba(255,255,255,.98); z-index: 1000; }
   .nav-toggle { display: flex; position: relative; z-index: 5; }
   .header-inner { min-height: 68px; }
   .header-menu {
     display: flex; flex-direction: column; align-items: stretch; gap: 6px;
     padding: 18px 16px 24px; background: #fff; border-right: 1px solid var(--line);
-    position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 220;
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 1200;
     box-shadow: 12px 0 40px rgba(15,23,42,.16); overflow-y: auto; -webkit-overflow-scrolling: touch;
     transform: translateX(-105%); visibility: hidden; pointer-events: none;
     transition: transform .28s var(--ease), visibility .28s;
   }
   .header-menu.is-open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-  .menu-overlay { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.38); z-index: 190; opacity: 0; pointer-events: none; transition: opacity .28s var(--ease); }
+  .menu-overlay { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.38); z-index: 900; opacity: 0; pointer-events: none; transition: opacity .28s var(--ease); }
   .menu-overlay.is-open { opacity: 1; pointer-events: auto; }
   .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 16px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
   .drawer-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -684,4 +685,40 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   body.print-report #receiptPrintArea, body.print-report #receiptPrintArea * { visibility: hidden !important; }
   body.print-report #printableReport, body.print-report #printableReport * { visibility: visible !important; }
   body.print-report #printableReport { position: absolute !important; left: 0; top: 0; width: 100% !important; box-shadow: none !important; border: 0 !important; }
+}
+
+
+/* ===== Batches / Teachers / Materials / Notice board / Attendance ===== */
+.batch-card .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.batch-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:10px 0 12px}
+.batch-meta .meta-label{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.batch-meta strong{font-size:14px;color:var(--ink)}
+.seat-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:6px 0 8px;font-weight:600}
+.teacher-card{padding:0;overflow:hidden}
+.teacher-photo{width:100%;aspect-ratio:4/3.4;object-fit:cover;background:#eef2ff}
+.teacher-body{padding:18px}
+.teacher-body h3{margin:8px 0 4px;font-size:20px}
+.teacher-exp{margin:8px 0;color:var(--primary-dark);font-size:14px}
+.materials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.material-card .note-body{flex:1}
+.notice-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.notice-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.notice-card h3{margin:10px 0 6px;font-size:18px}
+.notice-card p{color:var(--ink-soft);font-size:14px;line-height:1.7}
+.notice-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.attendance-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px}
+.attendance-ring{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--p)*1%), #e2e8f0 0);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.attendance-ring-inner{width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line)}
+.attendance-ring-inner strong{font-size:28px;color:var(--ink);line-height:1}
+.attendance-ring-inner span{font-size:12px;color:var(--muted);margin-top:4px;font-weight:700}
+.section-block{margin-top:34px}
+.section-block .section-head{margin-bottom:18px}
+.mt-16{margin-top:16px}
+
+@media (max-width: 900px){
+  .materials-grid,.notice-board{grid-template-columns:1fr}
+  .batch-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .batch-meta{grid-template-columns:1fr}
 }

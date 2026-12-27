@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    script.js — All logic for the colourful coaching demo
    Plain JavaScript only. All data lives in localStorage.
    ========================================================= */
@@ -55,6 +55,11 @@
   function loadAll() {
     store.settings = Object.assign({}, clone(D.settings), readStore("settings", D.settings));
     store.courses = readStore("courses", D.courses);
+    store.batches = readStore("batches", D.batches || []);
+    store.teachers = readStore("teachers", D.teachers || []);
+    store.tests = readStore("tests", D.tests || []);
+    store.materials = readStore("materials", D.materials || []);
+    store.timetable = readStore("timetable", D.timetable || []);
     store.students = readStore("students", D.students);
     store.accounts = readStore("accounts", D.accounts);
     store.payments = readStore("payments", D.payments);
@@ -195,6 +200,7 @@
     $("#menuOverlay").classList.remove("is-open");
     $("#navToggle").classList.remove("is-open");
     $("#navToggle").setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
   }
   function showPage(page) {
     if (VALID_PAGES.indexOf(page) === -1) page = "home";
@@ -257,6 +263,37 @@
   }
 
   /* ---------- Home ---------- */
+    function batchCard(b) {
+    var left = Number(b.seatsLeft || 0);
+    var total = Number(b.seatsTotal || 0);
+    var pct = total ? Math.max(0, Math.min(100, Math.round(((total - left) / total) * 100))) : 0;
+    var seatPill = left <= 5 ? '<span class="pill pill-amber">Only ' + left + ' seats left</span>' : '<span class="pill pill-green">' + left + ' seats left</span>';
+    return '<article class="card batch-card">' +
+      '<div class="card-top"><div><span class="course-cat">' + esc(b.exam || "Batch") + '</span><h3>' + esc(b.name) + '</h3></div>' + seatPill + '</div>' +
+      '<div class="batch-meta">' +
+        '<div><span class="meta-label">Class / Exam</span><strong>' + esc(b.exam || "-") + '</strong></div>' +
+        '<div><span class="meta-label">Timing</span><strong>' + esc(b.timing || "-") + '</strong></div>' +
+        '<div><span class="meta-label">Start Date</span><strong>' + esc(b.startDate || "-") + '</strong></div>' +
+        '<div><span class="meta-label">Duration</span><strong>' + esc(b.duration || "-") + '</strong></div>' +
+        '<div><span class="meta-label">Fees</span><strong>' + rupee(b.fee || 0) + '</strong></div>' +
+        '<div><span class="meta-label">Teacher</span><strong>' + esc(b.teacher || "-") + '</strong></div>' +
+      '</div>' +
+      '<div class="seat-row"><span>Seats filled</span><span>' + (total - left) + '/' + total + '</span></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="card-actions"><button class="btn btn-primary btn-sm" data-goto="admission" type="button">Book Free Demo / Enquire</button></div>' +
+    '</article>';
+  }
+  function teacherCard(t) {
+    return '<article class="card teacher-card">' +
+      '<img class="teacher-photo" src="' + esc(t.photo || "assets/avatar-1.svg") + '" alt="' + esc(t.name) + '" loading="lazy">' +
+      '<div class="teacher-body">' +
+        '<span class="pill pill-blue">' + esc(t.subject || "Faculty") + '</span>' +
+        '<h3>' + esc(t.name) + '</h3>' +
+        '<p class="muted">' + esc(t.qualification || "") + '</p>' +
+        '<p class="teacher-exp"><strong>' + esc(t.experience || "") + '</strong> experience</p>' +
+        '<p class="small-note">' + esc(t.note || "") + '</p>' +
+      '</div></article>';
+  }
   function renderHome() {
     $("#homeStats").innerHTML = D.homeStats.map(function (s) {
       return '<div class="stat-mini"><span class="emoji">' + esc(s.emoji) + '</span><strong>' + esc(s.value) + '</strong><span>' + esc(s.label) + "</span></div>";
@@ -271,11 +308,13 @@
       return '<article class="topper-card" style="--accent:' + ["#f59e0b", "#7c3aed", "#059669", "#2563eb", "#e11d48", "#0284c7"][i % 6] + '">' +
         '<img class="topper-photo" src="' + esc(t.avatar) + '" alt="' + esc(t.name) + '">' +
         "<div><span class=\"topper-rank\">" + esc(t.rank.replace("Rank ", "#")) + "</span>" +
-        "<h3>" + esc(t.name) + '</h3><div class="topper-score">' + esc(t.score) + " · " + esc(t.exam) + "</div>" +
-        "<p>“" + esc(t.quote) + "”</p></div></article>";
+        "<h3>" + esc(t.name) + '</h3><div class="topper-score">' + esc(t.score) + " | " + esc(t.exam) + "</div>" +
+        "<p>\"" + esc(t.quote) + "\"</p></div></article>";
     }).join("");
 
     $("#homeCourses").innerHTML = store.courses.slice(0, 3).map(function (c) { return courseCardHTML(c, false); }).join("");
+    var hb = $("#homeBatchGrid"); if (hb) hb.innerHTML = (store.batches || []).slice(0, 3).map(batchCard).join("");
+    var ht = $("#homeTeacherGrid"); if (ht) ht.innerHTML = (store.teachers || []).slice(0, 4).map(teacherCard).join("");
 
     $("#homeGallery").innerHTML = D.gallery.map(function (g) {
       return '<article class="gallery-card"><img src="' + esc(g.image) + '" alt="' + esc(g.title) + '">' +
@@ -286,39 +325,31 @@
       return '<div class="service-group" style="border-left:4px solid ' + esc(grp.accent) + '">' +
         '<div class="service-group-head"><span>' + esc(grp.icon) + "</span><h3>" + esc(grp.title) + "</h3></div>" +
         '<div class="service-items">' + grp.items.map(function (item) {
-          return '<div class="service-item"><span class="tick">✓</span><span>' + esc(item) + "</span></div>";
+          return '<div class="service-item"><span class="tick">&#10003;</span><span>' + esc(item) + "</span></div>";
         }).join("") + "</div></div>";
     }).join("");
 
     $("#homeSteps").innerHTML = D.steps.map(function (s) {
-      return '<article class="step-card" style="--accent:' + esc(s.accent) + '">' +
-        '<div class="step-num">' + esc(s.num) + "</div><h3>" + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></article>";
+      return '<div class="step-card"><div class="step-num">' + esc(s.num) + '</div><div class="step-icon">' + esc(s.icon) + '</div><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>";
     }).join("");
 
     $("#homeReviews").innerHTML = D.reviews.map(function (r) {
-      return '<article class="review-card">' +
-        '<div class="stars" aria-label="' + r.rating + ' out of 5 stars">' + "★".repeat(r.rating) + "☆".repeat(5 - r.rating) + "</div>" +
-        "<p>“" + esc(r.text) + "”</p>" +
-        '<div class="review-person"><img src="' + esc(r.avatar) + '" alt=""><div><strong>' + esc(r.name) + "</strong><small>" + esc(r.role) + "</small></div></div>" +
-        "</article>";
+      var init = r.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("");
+      return '<article class="review-card"><div class="review-top"><div class="review-avatar">' + esc(init) + "</div><div><strong>" + esc(r.name) + '</strong><div class="review-role">' + esc(r.role) + "</div></div></div>" +
+        '<div class="stars">' + "★★★★★".slice(0, r.rating) + "</div><p>" + esc(r.text) + "</p></article>";
     }).join("");
 
-    $("#homeNotices").innerHTML = store.notices.length
-      ? store.notices.slice(0, 3).map(function (n, i) {
-          return '<article class="notice-card" style="--accent:' + ["#2563eb", "#7c3aed", "#059669"][i % 3] + '">' +
-            '<span class="pill ' + pillForCategory(n.category) + '">' + esc(n.category || "General") + "</span>" +
-            "<h3 style='margin-top:10px'>" + esc(n.title) + "</h3><p>" + esc(n.body) + "</p><small>" + esc(n.date) + " · For " + esc(n.target || "All") + "</small></article>";
-        }).join("")
-      : '<div class="empty-state">No notices posted yet.</div>';
+    $("#homeNotices").innerHTML = store.notices.slice(0, 3).map(noticeHTML).join("") || '<div class="empty-state">No notices yet.</div>';
+    var nb = $("#homeNoticeBoard"); if (nb) nb.innerHTML = store.notices.slice(0, 4).map(noticeHTML).join("") || '<div class="empty-state">No notices yet. New updates will appear here.</div>';
 
-    $("#homeFaq").innerHTML = D.faqs.map(function (f) {
-      return '<details class="faq-item"><summary>' + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>";
+    $("#faqList").innerHTML = D.faqs.map(function (f, i) {
+      return '<div class="faq-item' + (i === 0 ? " is-open" : "") + '">' +
+        '<button class="faq-q" type="button" aria-expanded="' + (i === 0) + '"><span>' + esc(f.q) + '</span><span class="faq-icon">+</span></button>' +
+        '<div class="faq-a"><p>' + esc(f.a) + "</p></div></div>";
     }).join("");
   }
 
-  /* ---------- Courses ---------- */
-  var courseFilter = "All";
-  function renderCourses() {
+function renderCourses() {
     var classes = ["All"];
     store.courses.forEach(function (c) {
       if (classes.indexOf(c.className) === -1) classes.push(c.className);
@@ -331,6 +362,8 @@
     $("#coursesGrid").innerHTML = list.length
       ? list.map(function (c) { return courseCardHTML(c, true); }).join("")
       : '<div class="card empty-state">No courses in this category yet.</div>';
+    var bg = $("#batchGrid"); if (bg) bg.innerHTML = (store.batches || []).length ? (store.batches || []).map(batchCard).join("") : '<div class="empty-state">No batches added yet.</div>';
+    var tg = $("#teacherGrid"); if (tg) tg.innerHTML = (store.teachers || []).length ? (store.teachers || []).map(teacherCard).join("") : '<div class="empty-state">No teachers added yet.</div>';
   }
 
   /* ---------- Admission & enquiry ---------- */
@@ -666,6 +699,44 @@
     }).join("");
 
     $("#mcqBestScore").textContent = store.mcqBest ? "Your best score so far: " + store.mcqBest + "%" : "Your best score will appear here.";
+
+    // My Progress extras: attendance, timetable, study material, test series
+    var attBox = $("#stuAttendanceBox");
+    if (attBox) {
+      var pct = att.pct;
+      attBox.innerHTML = '<div class="attendance-ring" style="--p:' + pct + '"><div class="attendance-ring-inner"><strong>' + pct + '%</strong><span>Attendance</span></div></div>' +
+        '<p class="muted" style="margin-top:10px;text-align:center;">' + att.present + ' of ' + att.total + ' classes present. ' + (pct >= 75 ? 'Good attendance, keep it up!' : 'Attendance is low. Please attend regularly.') + '</p>';
+    }
+    var tt = $("#stuTimetableBody");
+    if (tt) {
+      var rows = store.timetable || [];
+      tt.innerHTML = rows.length ? rows.map(function(r){
+        return '<tr><td>' + esc(r.day) + '</td><td>' + esc(r.time) + '</td><td>' + esc(r.subject) + '</td><td>' + esc(r.teacher) + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" class="muted">No timetable added yet.</td></tr>';
+    }
+    var mg = $("#materialsGrid");
+    if (mg) {
+      var mats = store.materials || [];
+      mg.innerHTML = mats.length ? mats.map(function(m){
+        var icon = (m.type||'').toLowerCase().indexOf('video')>-1 ? '🎥' : ((m.type||'').toLowerCase().indexOf('paper')>-1 ? '📄' : '📘');
+        return '<article class="note-card material-card"><div class="note-icon">' + icon + '</div><div class="note-body">' +
+          '<div class="note-top"><strong>' + esc(m.title) + '</strong><span class="pill">' + esc(m.type||'') + '</span></div>' +
+          '<p class="muted">' + esc(m.subject||'') + ' · ' + esc(m.className||'') + '</p>' +
+          '<div class="note-meta"><span>' + esc(m.file||'Demo file') + '</span><button class="btn btn-outline btn-sm" type="button" data-demo-download="' + esc(m.title) + '">View / Download</button></div>' +
+        '</div></article>';
+      }).join('') : '<div class="empty-state">No study material yet.</div>';
+    }
+    var ts = $("#testSeriesBody");
+    if (ts) {
+      var tests = store.tests || [];
+      ts.innerHTML = tests.length ? tests.map(function(t){
+        var live = (t.status||'').toLowerCase() === 'live';
+        return '<tr><td><strong>' + esc(t.title) + '</strong></td><td>' + esc(t.className||'') + '</td><td>' + esc(String(t.questions||'')) + '</td><td>' + esc(t.duration||'') + '</td>' +
+          '<td><span class="pill ' + (live ? 'pill-green' : 'pill-amber') + '">' + esc(t.status||'') + '</span></td>' +
+          '<td>' + (live ? '<button class="btn btn-primary btn-sm" type="button" data-start-test="1">Start Test</button>' : '<span class="muted">Coming soon</span>') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="muted">No tests available.</td></tr>';
+    }
+
     renderReceipt(stu);
   }
   function renderReceipt(stu) {
@@ -1212,11 +1283,16 @@
       $("#menuOverlay").classList.toggle("is-open", open);
       this.classList.toggle("is-open", open);
       this.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("menu-open", open);
     });
     $("#menuOverlay").addEventListener("click", closeMenu);
     $("#drawerCloseBtn").addEventListener("click", closeMenu);
 
     document.addEventListener("click", function (e) {
+      var start = e.target.closest("[data-start-test]");
+      if (start) { e.preventDefault(); switchTab("studentTabs","mcq"); var q = $("#mcqStartCard"); if (q && !q.hidden) { /* show start */ } startMcq(); return; }
+      var dl = e.target.closest("[data-demo-download]");
+      if (dl) { e.preventDefault(); toast("Demo file: " + dl.getAttribute("data-demo-download") + " (sample).", "success"); return; }
       var t = e.target.closest("[data-page], [data-filter], [data-note-filter], [data-apply-course], [data-apply-demo], [data-tab], [data-jump-tab], [data-view-note], [data-stu-view], [data-stu-edit], [data-stu-del], [data-stu-pay], [data-stu-remind], [data-course-edit], [data-course-del], [data-adm-del], [data-adm-view], [data-notice-del], [data-close-modal], [data-color], [data-auth-tab]");
       if (!t) return;
 
@@ -1456,3 +1532,4 @@
   renderAll();
   showPage(VALID_PAGES.indexOf(location.hash.replace("#", "")) !== -1 ? location.hash.replace("#", "") : "home");
 })();
+

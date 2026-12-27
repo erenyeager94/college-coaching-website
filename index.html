@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -45,7 +45,7 @@
         </a>
         <a href="#courses" data-page="courses" class="nav-link">
           <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5h7v7H4zM13 5.5h7v7h-7zM4 14.5h7v4H4zM13 14.5h7v4h-7z"/></svg></span>
-          <span class="nav-text">Courses</span>
+          <span class="nav-text">Courses & Batches</span>
         </a>
         <a href="#admission" data-page="admission" class="nav-link">
           <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
@@ -148,6 +148,49 @@
           <a href="#courses" class="btn btn-primary">View All Courses</a>
         </div>
         <div class="cards-grid" id="homeCourses"></div>
+      </section>
+
+      <!-- Batches -->
+      <section class="section section-soft" id="homeBatches">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow eyebrow-sm">Batch info</span>
+              <h2>Running Batches &amp; Seat Availability</h2>
+              <p>Class/exam, timing, start date, fees, duration and seats left — all clear.</p>
+            </div>
+            <a href="#admission" class="btn btn-outline" data-goto="admission">Enquire for Batch</a>
+          </div>
+          <div class="cards-grid cards-3" id="homeBatchGrid"></div>
+        </div>
+      </section>
+
+      <!-- Teachers -->
+      <section class="section container" id="homeTeachers">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-sm">Faculty</span>
+            <h2>Meet Our Teachers</h2>
+            <p>Experienced teachers with simple profile cards — no confusion, only clarity.</p>
+          </div>
+          <a href="#admission" class="btn btn-outline" data-goto="admission">Book Free Demo</a>
+        </div>
+        <div class="cards-grid cards-4" id="homeTeacherGrid"></div>
+      </section>
+
+      <!-- Latest Notice (public) -->
+      <section class="section section-soft" id="homeNoticeSection">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow eyebrow-sm">Latest notice</span>
+              <h2>Important Updates for Students &amp; Parents</h2>
+              <p>New batches, test dates, holidays and announcements — all in one place.</p>
+            </div>
+            <a href="#admission" class="btn btn-primary" data-goto="admission">Free Demo Class</a>
+          </div>
+          <div class="notice-board" id="homeNoticeBoard"></div>
+        </div>
       </section>
 
       <!-- Facilities / Gallery -->
@@ -262,11 +305,33 @@
       <div class="container">
         <div class="page-head">
           <span class="eyebrow eyebrow-sm">Explore programs</span>
-          <h1>Courses, Fees &amp; Batch Timings</h1>
+          <h1>Courses, Batches &amp; Teachers</h1>
           <p>Every course includes live classes, weekly tests, printed notes, doubt clearing and parent updates.</p>
         </div>
         <div class="filter-bar" id="courseFilters"></div>
         <div class="courses-full-grid" id="coursesGrid"></div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Batch Info</span>
+              <h2>Live Batches (Timing, Start Date, Seats)</h2>
+              <p class="section-sub">Clear details: class/exam, timing, start date, fees, duration and seats left.</p>
+            </div>
+          </div>
+          <div class="cards-grid cards-3" id="batchGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Teachers</span>
+              <h2>Our Faculty Profiles</h2>
+              <p class="section-sub">Photo, qualification, experience and subject — simple and clear.</p>
+            </div>
+          </div>
+          <div class="cards-grid cards-4" id="teacherGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -393,15 +458,16 @@
           </div>
 
           <div class="tabs" id="studentTabs" role="tablist">
-            <button class="tab is-active" data-tab="overview" type="button">Overview</button>
-            <button class="tab" data-tab="mcq" type="button">MCQ Test</button>
+            <button class="tab is-active" data-tab="overview" type="button">My Progress</button>
+            <button class="tab" data-tab="mcq" type="button">Test Series / MCQ</button>
+            <button class="tab" data-tab="materials" type="button">Study Material</button>
             <button class="tab" data-tab="notes" type="button">Notes</button>
             <button class="tab" data-tab="notices" type="button">Notices</button>
-            <button class="tab" data-tab="receipt" type="button">Fee Receipt</button>
+            <button class="tab" data-tab="receipt" type="button">Fees & Receipt</button>
             <button class="tab" data-tab="profile" type="button">My Profile</button>
           </div>
 
-          <!-- Overview -->
+          <!-- Overview / My Progress -->
           <div class="tab-panel is-active" data-tab-content="overview">
             <div class="dashboard-grid" id="stuStatCards"></div>
             <div class="two-col">
@@ -416,12 +482,27 @@
                 </div>
               </div>
               <div class="card">
-                <div class="card-head"><h2>Latest Notices</h2><button class="text-link" data-jump-tab="notices" type="button">View all →</button></div>
+                <div class="card-head"><h2>Latest Notices</h2><button class="text-link" data-jump-tab="notices" type="button">View all</button></div>
                 <div id="stuOverviewNotices" class="list-stack"></div>
               </div>
             </div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head"><h2>Attendance</h2><span class="pill pill-green">This month</span></div>
+                <div id="stuAttendanceBox" class="attendance-box"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2>My Timetable</h2><span class="pill pill-blue">Weekly</span></div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Teacher</th></tr></thead>
+                    <tbody id="stuTimetableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
             <div class="card">
-              <div class="card-head"><h2>Fees Summary</h2><button class="btn btn-primary btn-sm" data-jump-tab="receipt" type="button">View Fee Receipt</button></div>
+              <div class="card-head"><h2>Fees Status</h2><button class="btn btn-primary btn-sm" data-jump-tab="receipt" type="button">View Fee Receipt</button></div>
               <div id="stuFeeBox" class="fee-box"></div>
             </div>
           </div>
@@ -463,6 +544,24 @@
                 <div id="mcqReview" class="list-stack"></div>
                 <button class="btn btn-primary btn-lg" id="mcqRetakeBtn" type="button">Retake Test</button>
               </div>
+            </div>
+          </div>
+
+          <!-- Study Material -->
+          <div class="tab-panel" data-tab-content="materials">
+            <div class="card">
+              <div class="card-head"><h2>Study Material</h2><span class="pill pill-blue">Notes / PYQ / Recorded Lectures</span></div>
+              <div class="materials-grid" id="materialsGrid"></div>
+            </div>
+            <div class="card mt-16">
+              <div class="card-head"><h2>Test Series</h2><span class="pill pill-green">Online MCQ with timer</span></div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Test</th><th>Class</th><th>Questions</th><th>Duration</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="testSeriesBody"></tbody>
+                </table>
+              </div>
+              <p class="small-note">Click "Start Test" for a live mock test. Result and rank show instantly.</p>
             </div>
           </div>
 
@@ -540,7 +639,10 @@
             <button class="tab is-active" data-tab="dashboard" type="button">Dashboard</button>
             <button class="tab" data-tab="students" type="button">Students</button>
             <button class="tab" data-tab="courses" type="button">Courses</button>
-            <button class="tab" data-tab="admissions" type="button">Admissions</button>
+            <button class="tab" data-tab="batches" type="button">Batches</button>
+            <button class="tab" data-tab="teachers" type="button">Teachers</button>
+            <button class="tab" data-tab="tests" type="button">Tests</button>
+            <button class="tab" data-tab="admissions" type="button">Enquiries</button>
             <button class="tab" data-tab="notices" type="button">Notices</button>
             <button class="tab" data-tab="reports" type="button">Reports</button>
           </div>
@@ -652,6 +754,55 @@
                 <div class="card-head"><h2>Posted Notices</h2><span class="pill" id="adminNoticeCountPill"></span></div>
                 <div id="adminNoticesList" class="list-stack"></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Batches -->
+          <div class="tab-panel" data-tab-content="batches">
+            <div class="card">
+              <div class="card-head">
+                <h2>Batches</h2>
+                <button class="btn btn-primary btn-sm" id="addBatchBtn" type="button">+ Add Batch</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Batch</th><th>Class/Exam</th><th>Timing</th><th>Start</th><th>Fee</th><th>Seats Left</th><th>Actions</th></tr></thead>
+                  <tbody id="adminBatchesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teachers -->
+          <div class="tab-panel" data-tab-content="teachers">
+            <div class="card">
+              <div class="card-head">
+                <h2>Teachers</h2>
+                <button class="btn btn-primary btn-sm" id="addTeacherBtn" type="button">+ Add Teacher</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Photo</th><th>Name</th><th>Subject</th><th>Qualification</th><th>Experience</th><th>Actions</th></tr></thead>
+                  <tbody id="adminTeachersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tests -->
+          <div class="tab-panel" data-tab-content="tests">
+            <div class="card">
+              <div class="card-head">
+                <h2>Test Series / Mock Tests</h2>
+                <button class="btn btn-primary btn-sm" id="addTestBtn" type="button">+ Add Test</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Title</th><th>Class</th><th>Questions</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody id="adminTestsBody"></tbody>
+                </table>
+              </div>
+              <p class="small-note">Demo note: the live MCQ mock test runs from the built-in question bank. You can add/list tests here for the demo.</p>
             </div>
           </div>
 
@@ -897,3 +1048,5 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+

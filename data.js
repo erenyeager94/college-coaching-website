@@ -296,6 +296,42 @@
       { name: "Rohan M.", score: 40 }
     ],
 
-    themePresets: ["#2563eb", "#7c3aed", "#059669", "#dc2626", "#ea580c", "#0f766e", "#0891b2", "#be123c"]
+    themePresets: ["#2563eb", "#7c3aed", "#059669", "#dc2626", "#ea580c", "#0f766e", "#0891b2", "#be123c"],
+
+    batches: [
+      { id: "B1", name: "Class 12 Board Morning", exam: "Class 12 Boards (Science)", timing: "Mon-Sat 7:00 AM - 9:30 AM", startDate: "10 Apr 2026", duration: "9 Months", fee: 24000, seatsTotal: 30, seatsLeft: 6, teacher: "Dr. Amit Verma", status: "Open" },
+      { id: "B2", name: "JEE Main Crash Batch", exam: "JEE Main", timing: "Mon-Sat 8:00 AM - 11:00 AM", startDate: "15 Apr 2026", duration: "6 Months", fee: 32000, seatsTotal: 25, seatsLeft: 4, teacher: "Er. Neha Singh", status: "Filling Fast" },
+      { id: "B3", name: "Class 10 Foundation Evening", exam: "Class 10 Boards", timing: "Mon-Sat 4:30 PM - 7:00 PM", startDate: "05 Apr 2026", duration: "10 Months", fee: 18000, seatsTotal: 35, seatsLeft: 11, teacher: "Mr. Rahul Mehta", status: "Open" },
+      { id: "B4", name: "NEET Target Batch", exam: "NEET UG", timing: "Tue-Sun 9:00 AM - 12:00 PM", startDate: "20 Apr 2026", duration: "8 Months", fee: 28000, seatsTotal: 30, seatsLeft: 8, teacher: "Dr. Sana Khan", status: "Open" },
+      { id: "B5", name: "Class 9 Foundation", exam: "Class 9 Foundation", timing: "Mon-Fri 5:00 PM - 7:00 PM", startDate: "08 Apr 2026", duration: "10 Months", fee: 14500, seatsTotal: 30, seatsLeft: 14, teacher: "Ms. Pooja Sharma", status: "Open" }
+    ],
+
+    teachers: [
+      { id: "T1", name: "Dr. Amit Verma", subject: "Physics", qualification: "Ph.D. Physics, DU", experience: "12+ Years", photo: "assets/avatar-2.svg", note: "Board and JEE specialist with concept-first teaching." },
+      { id: "T2", name: "Er. Neha Singh", subject: "Mathematics", qualification: "B.Tech (IIT), M.Sc. Maths", experience: "8+ Years", photo: "assets/avatar-4.svg", note: "Makes tough problems easy with short tricks." },
+      { id: "T3", name: "Dr. Sana Khan", subject: "Biology / Chemistry", qualification: "MBBS, NEET Mentor", experience: "10+ Years", photo: "assets/avatar-3.svg", note: "NCERT-focused teaching for NEET and boards." },
+      { id: "T4", name: "Mr. Rahul Mehta", subject: "English and SST", qualification: "M.A., B.Ed.", experience: "9+ Years", photo: "assets/avatar-1.svg", note: "Builds strong writing and answer presentation skills." }
+    ],
+
+    tests: [
+      { id: "TEST1", title: "Weekly Mock Test - Science", className: "Class 10-12", questions: 5, duration: "2 Min", status: "Live", type: "MCQ" },
+      { id: "TEST2", title: "JEE Maths Practice Test", className: "Class 12 / Dropper", questions: 10, duration: "10 Min", status: "Upcoming", type: "MCQ" },
+      { id: "TEST3", title: "NEET Biology Chapter Test", className: "NEET Batch", questions: 10, duration: "10 Min", status: "Upcoming", type: "MCQ" }
+    ],
+
+    materials: [
+      { id: "M1", title: "Class 10 Maths Notes (PDF)", type: "Notes PDF", subject: "Mathematics", className: "Class 10", file: "Sample PDF (demo)" },
+      { id: "M2", title: "Physics Previous Year Papers", type: "Previous Year Paper", subject: "Physics", className: "Class 12", file: "Sample PDF (demo)" },
+      { id: "M3", title: "Chemistry Recorded Lecture - Bonding", type: "Recorded Lecture", subject: "Chemistry", className: "Class 11", file: "Video link (demo)" },
+      { id: "M4", title: "NEET Biology Quick Revision Notes", type: "Notes PDF", subject: "Biology", className: "NEET Batch", file: "Sample PDF (demo)" }
+    ],
+
+    timetable: [
+      { day: "Monday", time: "4:00 PM - 5:30 PM", subject: "Physics", teacher: "Dr. Amit Verma" },
+      { day: "Tuesday", time: "4:00 PM - 5:30 PM", subject: "Chemistry", teacher: "Dr. Sana Khan" },
+      { day: "Wednesday", time: "4:00 PM - 5:30 PM", subject: "Mathematics", teacher: "Er. Neha Singh" },
+      { day: "Thursday", time: "4:00 PM - 5:30 PM", subject: "English", teacher: "Mr. Rahul Mehta" },
+      { day: "Friday", time: "4:00 PM - 6:00 PM", subject: "Mock Test / Doubts", teacher: "All Faculty" }
+    ]
   };
 })();
