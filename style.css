@@ -543,6 +543,25 @@ input.is-invalid, select.is-invalid, textarea.is-invalid { border-color: var(--d
 .auth-panel { display: none; }
 .auth-panel.is-active { display: block; }
 .auth-hint { text-align: center; font-size: 12px; color: var(--muted); margin: 14px 0 0; }
+
+/* Admin access page */
+.admin-hero { padding: 56px 0 70px; }
+.admin-access { display: flex; justify-content: center; }
+.admin-access-card { width: 100%; max-width: 440px; padding: 30px 28px 26px; text-align: center; border-radius: 22px; }
+.admin-access-card .eyebrow { margin-bottom: 6px; }
+.admin-access-card h1 { font-size: 28px; margin: 4px 0 8px; letter-spacing: -.02em; }
+.admin-access-card > p.muted { font-size: 14px; margin-bottom: 18px; }
+.admin-avatar.big { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 18px; font-size: 30px; }
+.admin-access-card form { text-align: left; }
+.admin-access-card .btn-block { margin-top: 6px; }
+.admin-access-card #adminLoginBtn { margin-top: 10px; }
+.admin-access-divider { height: 1px; background: var(--line); margin: 20px 0 16px; }
+.admin-access-actions { display: grid; gap: 10px; }
+.admin-access-card .small-note { text-align: center; margin-top: 12px; }
+@media (max-width: 560px) {
+  .admin-access-card { padding: 24px 18px 20px; }
+  .admin-hero { padding: 34px 0 46px; }
+}
 .color-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
 .swatch { width: 32px; height: 32px; border-radius: 9px; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--line); transition: transform .2s; }

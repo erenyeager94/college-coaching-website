@@ -8,7 +8,7 @@
 
   var D = window.DEMO_DATA;
   var PREFIX = "apex_demo_v1_";
-  var VALID_PAGES = ["home", "courses", "admission", "contact", "student", "admin"];
+  var VALID_PAGES = ["home", "courses", "admission", "contact", "student", "adminlogin", "admin"];
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -210,8 +210,8 @@
       toast("Please log in or sign up to open the Student Portal.", "error");
     }
     if (page === "admin" && !store.adminSession) {
-      page = "home";
-      toast("Click 'Admin Demo' to open the Admin Panel.", "error");
+      page = "adminlogin";
+      toast("Please log in to open the Admin Panel.", "error");
     }
     $$(".page").forEach(function (p) { p.classList.toggle("is-active", p.dataset.view === page); });
     $$(".nav-link").forEach(function (a) { a.classList.toggle("is-active", a.dataset.page === page); });
@@ -1592,21 +1592,51 @@ function renderCourses() {
         else openAuthModal("login");
       });
     });
-    ["#adminLoginBtn", "#footerAdminBtn"].forEach(function (sel) {
-      $(sel).addEventListener("click", function () {
+    var adminDemoBtn = $("#adminLoginBtn");
+    if (adminDemoBtn) {
+      adminDemoBtn.addEventListener("click", function () {
         store.adminSession = true;
         save("adminSession");
         switchTab("adminTabs", "dashboard");
         navigate("admin");
+        toast("Admin Demo session started.", "success");
       });
-    });
+    }
+    var footerAdmin = $("#footerAdminBtn");
+    if (footerAdmin) {
+      footerAdmin.addEventListener("click", function () {
+        navigate(store.adminSession ? "admin" : "adminlogin");
+      });
+    }
+    var adminAccessForm = $("#adminAccessForm");
+    if (adminAccessForm) {
+      adminAccessForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var user = $("#adminAccessUser").value.trim().toLowerCase();
+        var pass = $("#adminAccessPass").value;
+        var errBox = $("#adminAccessError");
+        if (user === "admin" && pass === "admin123") {
+          errBox.hidden = true;
+          store.adminSession = true;
+          save("adminSession");
+          $("#adminAccessUser").value = "";
+          $("#adminAccessPass").value = "";
+          switchTab("adminTabs", "dashboard");
+          navigate("admin");
+          toast("Welcome, Admin!", "success");
+        } else {
+          errBox.hidden = false;
+          errBox.textContent = "Wrong Admin ID or Password. Demo: admin / admin123";
+        }
+      });
+    }
     ["#studentLogoutBtn", "#profileLogoutBtn"].forEach(function (sel) {
       $(sel).addEventListener("click", logoutStudent);
     });
     $("#adminLogoutBtn").addEventListener("click", function () {
       store.adminSession = false;
       save("adminSession");
-      navigate("home");
+      navigate("adminlogin");
       toast("Logged out of Admin Panel.", "success");
     });
     $("#loginForm").addEventListener("submit", handleLogin);
@@ -1615,10 +1645,12 @@ function renderCourses() {
 
     // Customize & Reset
     ["#customizeBtn", "#footerCustomizeBtn"].forEach(function (sel) {
-      $(sel).addEventListener("click", openCustomize);
+      var el = $(sel); if (!el) return;
+      el.addEventListener("click", openCustomize);
     });
-    ["#modalResetBtn", "#footerResetBtn"].forEach(function (sel) {
-      $(sel).addEventListener("click", resetAll);
+    ["#modalResetBtn", "#footerResetBtn", "#adminAccessResetBtn"].forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      el.addEventListener("click", resetAll);
     });
     ["#setName", "#setTagline", "#setColor", "#setPhone", "#setWhatsapp", "#setAddress", "#setHours"].forEach(function (sel) {
       $(sel).addEventListener("input", readSettingInputs);
