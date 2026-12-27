@@ -586,6 +586,7 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
+  .site-header { backdrop-filter: none; background: rgba(255,255,255,.98); }
   .nav-toggle { display: flex; }
   .header-inner { min-height: 68px; }
   .header-menu {
