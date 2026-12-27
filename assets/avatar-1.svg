@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Student portrait illustration">
-  <rect width="120" height="120" rx="24" fill="#dbeafe"/>
-  <circle cx="60" cy="108" r="46" fill="#2563eb"/>
-  <circle cx="60" cy="48" r="26" fill="#fde68a"/>
-  <path d="M34 44c0-20 12-30 26-30s26 10 26 30c-10-8-18-11-26-11s-16 3-26 11z" fill="#1e293b"/>
-  <circle cx="51" cy="50" r="2.5" fill="#1e293b"/><circle cx="69" cy="50" r="2.5" fill="#1e293b"/>
-  <path d="M54 60q6 5 12 0" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
-</svg>
