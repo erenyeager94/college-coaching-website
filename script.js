@@ -1214,6 +1214,7 @@
       this.setAttribute("aria-expanded", String(open));
     });
     $("#menuOverlay").addEventListener("click", closeMenu);
+    $("#drawerCloseBtn").addEventListener("click", closeMenu);
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-page], [data-filter], [data-note-filter], [data-apply-course], [data-apply-demo], [data-tab], [data-jump-tab], [data-view-note], [data-stu-view], [data-stu-edit], [data-stu-del], [data-stu-pay], [data-stu-remind], [data-course-edit], [data-course-del], [data-adm-del], [data-adm-view], [data-notice-del], [data-close-modal], [data-color], [data-auth-tab]");

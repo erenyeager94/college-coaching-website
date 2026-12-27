@@ -27,12 +27,25 @@
       </div>
     </div>
     <div class="header-menu" id="headerMenu">
+      <div class="drawer-head">
+        <div class="drawer-brand">
+          <span class="brand-logo" data-bind="logo">A</span>
+          <div class="drawer-brand-text">
+            <strong data-bind="brandName">Apex Scholar Academy</strong>
+            <small>Navigation menu</small>
+          </div>
+        </div>
+        <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">×</button>
+      </div>
+      <p class="drawer-label">MAIN MENU</p>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#home" data-page="home" class="nav-link">Home</a>
-        <a href="#courses" data-page="courses" class="nav-link">Courses</a>
-        <a href="#admission" data-page="admission" class="nav-link">Admission</a>
-        <a href="#contact" data-page="contact" class="nav-link">Contact</a>
+        <a href="#home" data-page="home" class="nav-link"><span class="nav-icon">⌂</span><span class="nav-text">Home</span></a>
+        <a href="#courses" data-page="courses" class="nav-link"><span class="nav-icon">▦</span><span class="nav-text">Courses</span></a>
+        <a href="#admission" data-page="admission" class="nav-link"><span class="nav-icon">✎</span><span class="nav-text">Admission</span></a>
+        <a href="#contact" data-page="contact" class="nav-link"><span class="nav-icon">☎</span><span class="nav-text">Contact</span></a>
       </nav>
+      <div class="drawer-divider"></div>
+      <p class="drawer-label">QUICK ACTIONS</p>
       <div class="header-actions">
         <button class="btn btn-outline btn-sm" id="studentAuthBtn" type="button">Student Login / Sign Up</button>
         <button class="btn btn-primary btn-sm" id="adminLoginBtn" type="button">Admin Demo</button>

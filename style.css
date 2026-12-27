@@ -133,8 +133,9 @@ h1, h2, h3, h4 { line-height: 1.22; letter-spacing: -0.02em; }
 .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
 .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .header-menu { display: flex; align-items: center; gap: 22px; }
+.drawer-head, .drawer-label, .drawer-divider, .nav-icon { display: none; }
 .main-nav { display: flex; align-items: center; gap: 3px; }
-.nav-link { padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 650; color: var(--ink-soft); transition: color .2s, background .2s; }
+.nav-link { padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 650; color: var(--ink-soft); transition: color .2s, background .2s; display: inline-flex; align-items: center; gap: 10px; }
 .nav-link:hover { color: var(--primary); background: var(--primary-tint); }
 .nav-link.is-active { color: var(--primary); background: var(--primary-tint); }
 .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -588,8 +589,8 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   .nav-toggle { display: flex; }
   .header-inner { min-height: 68px; }
   .header-menu {
-    display: flex; flex-direction: column; align-items: stretch; gap: 16px;
-    padding: 22px 20px 28px; background: #fff; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    padding: 18px 16px 24px; background: #fff; border-right: 1px solid var(--line);
     position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 80;
     box-shadow: 12px 0 40px rgba(15,23,42,.16); overflow-y: auto;
     transform: translateX(-105%); visibility: hidden;
@@ -598,9 +599,21 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   .header-menu.is-open { transform: translateX(0); visibility: visible; }
   .menu-overlay { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.38); z-index: 70; opacity: 0; pointer-events: none; transition: opacity .28s var(--ease); }
   .menu-overlay.is-open { opacity: 1; pointer-events: auto; }
-  .main-nav { flex-direction: column; align-items: stretch; margin-top: 8px; }
-  .nav-link { padding: 12px 14px; font-size: 15px; }
-  .header-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 14px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .drawer-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .drawer-brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .drawer-brand-text strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drawer-brand-text small { font-size: 11px; color: var(--muted); }
+  .drawer-close { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--muted); font-size: 22px; line-height: 1; }
+  .drawer-close:hover { color: var(--danger); border-color: #fecaca; }
+  .drawer-label { display: block; margin: 12px 10px 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
+  .drawer-divider { height: 1px; background: var(--line); margin: 10px 4px; }
+  .main-nav { flex-direction: column; align-items: stretch; gap: 4px; margin-top: 0; }
+  .nav-link { padding: 12px 12px; font-size: 15px; border-radius: 12px; color: var(--ink); }
+  .nav-icon { display: inline-flex; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; align-items: center; justify-content: center; background: var(--primary-tint); color: var(--primary-dark); font-size: 16px; font-weight: 700; }
+  .nav-link.is-active .nav-icon { background: var(--primary); color: #fff; }
+  .header-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+  .header-actions .btn { width: 100%; justify-content: center; }
   .hero-grid { grid-template-columns: 1fr; gap: 30px; }
   .hero { padding: 52px 0 70px; }
   .hero-visual { max-width: 520px; margin: 0 auto; }
