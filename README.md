@@ -12,7 +12,7 @@ https://erenyeager94.github.io/college-coaching-website/
 | --- | --- |
 | `index.html` | All public pages, student portal, admin panel and modals |
 | `style.css` | Complete responsive styling, colourful theme variables and print styles |
-| `data.js` | All dummy data (courses, services, toppers, reviews, students, accounts, notes, notices, MCQ questions) |
+| `data.js` | All dummy data (courses, batches, teachers, tests, materials, timetable, services, toppers, reviews, students, accounts, notes, notices, MCQ questions) |
 | `script.js` | localStorage storage, auth, validation, panels, MCQ timer, WhatsApp reminders, customization |
 | `assets/` | Self-contained SVG illustrations and avatars (no external image links) |
 
@@ -22,10 +22,10 @@ Open `index.html` in any modern browser. Double-click is enough — no server ne
 
 ## What you can demo
 
-- **Rich landing page:** hero, stats, "why choose us" features, toppers, course highlights, campus/facility gallery, full coaching-center services, admission steps, reviews, notices, FAQ and a CTA.
-- **Public pages:** Courses (fees, duration, batch timing, syllabus with images), Admission form with validation and demo-class booking, Contact (WhatsApp, call, map placeholder, quick enquiry).
-- **Student Portal (login/signup):** create a student account or use one-click demo login. See attendance, marks chart, fees status, study notes (filter by subject), notices, timed MCQ test with instant score/rank/review, and a fee receipt you can save as PDF via Print.
-- **Admin Demo (one click):** dashboard totals + charts, add/edit/delete students, record payments, WhatsApp fee reminders, add/edit/delete courses, admission/enquiry entries with status updates, post notices (appear on Home and Student Portal), fee report export/print.
+- **Rich landing page:** hero, stats, "why choose us" features, toppers, batches (timing, start date, fees, duration, seats left), teacher cards, course highlights, campus/facility gallery, full coaching-center services, admission steps, reviews, latest notices, FAQ and a CTA.
+- **Public pages:** Courses & Batches (fees, duration, batch timing, syllabus with images, batch list, teachers), Admission form with validation and demo-class booking, Contact (WhatsApp, call, map placeholder, quick enquiry).
+- **Student Portal (login/signup):** create a student account or use one-click demo login. See My Progress (attendance, marks chart, fees status, timetable), study material (notes, previous year papers, recorded lectures), notices, Test Series with a timed MCQ mock test (instant score, rank list, review), and a fee receipt you can save as PDF via Print.
+- **Admin Demo (one click):** dashboard totals + charts; manage students (edit, record payments, WhatsApp reminders, mark today's attendance), courses, **batches, teachers and tests (add/edit/delete)**; admission/enquiry entries with status updates; post notices (appear on Home and Student Portal); fee report export/print.
 - **Customize Demo:** change coaching name, tagline, logo, theme colour, phone, WhatsApp number, address and hours. The whole website updates instantly.
 - **Reset Demo:** restore all original dummy data.
 

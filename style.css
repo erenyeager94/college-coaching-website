@@ -202,7 +202,7 @@ body.menu-open { overflow: hidden; }
 .ticker-inner::-webkit-scrollbar { display: none; }
 
 /* Stats strip */
-.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -34px; position: relative; z-index: 2; }
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0; padding-top: 24px; position: relative; z-index: 2; }
 .stat-mini { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); text-align: center; }
 .stat-mini span.emoji { font-size: 26px; display: block; margin-bottom: 4px; }
 .stat-mini strong { display: block; font-size: 28px; color: var(--primary-dark); letter-spacing: -.03em; }
@@ -625,7 +625,7 @@ input[type="color"] { width: 48px; height: 38px; padding: 3px; border: 1px solid
   .hero { padding: 52px 0 70px; }
   .hero-visual { max-width: 520px; margin: 0 auto; }
   .hero-img { animation: none; }
-  .stats-strip { grid-template-columns: repeat(2, 1fr); margin-top: -24px; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); margin-top: 0; padding-top: 18px; }
   .section { padding: 54px 0; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .section-head.center { align-items: center; }

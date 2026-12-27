@@ -974,7 +974,10 @@
           <div class="form-row">
             <div class="form-group"><label for="stuFormGuardian">Parent / Guardian</label><input type="text" id="stuFormGuardian"></div>
             <div class="form-group"><label for="stuFormDue">Due Date</label><input type="text" id="stuFormDue" placeholder="e.g. 15 Jan 2027"></div>
-          </div>
+                    </div>
+          <div class="form-row">
+            <div class="form-group"><label for="stuFormAttendance">Mark Today's Attendance</label><select id="stuFormAttendance"><option value="">No change</option><option value="Present">Present</option><option value="Absent">Absent</option><option value="Leave">Leave</option></select><small class="small-note">Demo: saves attendance for today.</small></div>
+            <div class="form-group"><label>Quick note</label><div class="small-note" id="stuFormAttInfo">Manage fees and today's attendance from here (demo).</div></div></div>
         </div>
         <div class="modal-foot"><button class="btn btn-outline" data-close-modal="studentModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Student</button></div>
       </form>
@@ -1039,6 +1042,82 @@
       <div class="modal-head"><div><h2 id="noteModalTitle">Study Note</h2><p id="noteModalMeta"></p></div><button class="modal-close" data-close-modal="noteModal" type="button" aria-label="Close">×</button></div>
       <div class="modal-body"><div class="note-content" id="noteModalBody"></div></div>
       <div class="modal-foot"><button class="btn btn-outline" data-close-modal="noteModal" type="button">Close</button><button class="btn btn-primary" id="printNoteBtn" type="button">Print / Save Note</button></div>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT BATCH ================= -->
+  <div class="modal-backdrop" id="batchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+      <div class="modal-head"><h2 id="batchModalTitle">Add Batch</h2><button class="modal-close" data-close-modal="batchModal" type="button" aria-label="Close">x</button></div>
+      <form id="batchForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="batchEditId">
+          <div class="form-group"><label for="batchName">Batch Name <span class="req">*</span></label><input type="text" id="batchName" placeholder="e.g. Class 10 Evening Batch"><span class="field-error" id="err-batchName"></span></div>
+          <div class="form-row">
+            <div class="form-group"><label for="batchExam">Class / Exam <span class="req">*</span></label><input type="text" id="batchExam" placeholder="e.g. Class 10 Boards"><span class="field-error" id="err-batchExam"></span></div>
+            <div class="form-group"><label for="batchTiming">Timing <span class="req">*</span></label><input type="text" id="batchTiming" placeholder="Mon-Sat 4:00 PM - 6:00 PM"><span class="field-error" id="err-batchTiming"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="batchStart">Start Date <span class="req">*</span></label><input type="text" id="batchStart" placeholder="10 Apr 2026"><span class="field-error" id="err-batchStart"></span></div>
+            <div class="form-group"><label for="batchDuration">Duration <span class="req">*</span></label><input type="text" id="batchDuration" placeholder="8 Months"><span class="field-error" id="err-batchDuration"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="batchFee">Fee (₹) <span class="req">*</span></label><input type="number" id="batchFee" min="0" step="100"><span class="field-error" id="err-batchFee"></span></div>
+            <div class="form-group"><label for="batchTeacher">Teacher</label><input type="text" id="batchTeacher" placeholder="Teacher name"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="batchSeatsTotal">Total Seats <span class="req">*</span></label><input type="number" id="batchSeatsTotal" min="1" step="1"><span class="field-error" id="err-batchSeatsTotal"></span></div>
+            <div class="form-group"><label for="batchSeatsLeft">Seats Left <span class="req">*</span></label><input type="number" id="batchSeatsLeft" min="0" step="1"><span class="field-error" id="err-batchSeatsLeft"></span></div>
+          </div>
+        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="batchModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Batch</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT TEACHER ================= -->
+  <div class="modal-backdrop" id="teacherModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+      <div class="modal-head"><h2 id="teacherModalTitle">Add Teacher</h2><button class="modal-close" data-close-modal="teacherModal" type="button" aria-label="Close">x</button></div>
+      <form id="teacherForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="teacherEditId">
+          <div class="form-row">
+            <div class="form-group"><label for="teacherName">Name <span class="req">*</span></label><input type="text" id="teacherName"><span class="field-error" id="err-teacherName"></span></div>
+            <div class="form-group"><label for="teacherSubject">Subject <span class="req">*</span></label><input type="text" id="teacherSubject" placeholder="e.g. Physics"><span class="field-error" id="err-teacherSubject"></span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="teacherQual">Qualification <span class="req">*</span></label><input type="text" id="teacherQual" placeholder="e.g. M.Sc, B.Ed"><span class="field-error" id="err-teacherQual"></span></div>
+            <div class="form-group"><label for="teacherExp">Experience <span class="req">*</span></label><input type="text" id="teacherExp" placeholder="e.g. 8+ Years"><span class="field-error" id="err-teacherExp"></span></div>
+          </div>
+          <div class="form-group"><label for="teacherPhoto">Photo (optional)</label><input type="file" id="teacherPhoto" accept="image/*"><small class="small-note">Demo: photo is saved in this browser (localStorage).</small></div>
+          <div class="form-group"><label for="teacherNote">Short note</label><input type="text" id="teacherNote" placeholder="Short teaching style / specialty"></div>
+        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="teacherModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Teacher</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT TEST ================= -->
+  <div class="modal-backdrop" id="testModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+      <div class="modal-head"><h2 id="testModalTitle">Add Test</h2><button class="modal-close" data-close-modal="testModal" type="button" aria-label="Close">x</button></div>
+      <form id="testForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="testEditId">
+          <div class="form-group"><label for="testTitle">Test Title <span class="req">*</span></label><input type="text" id="testTitle"><span class="field-error" id="err-testTitle"></span></div>
+          <div class="form-row">
+            <div class="form-group"><label for="testClass">Class <span class="req">*</span></label><input type="text" id="testClass" placeholder="Class 10-12"><span class="field-error" id="err-testClass"></span></div>
+            <div class="form-group"><label for="testStatus">Status</label><select id="testStatus"><option>Live</option><option>Upcoming</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="testQuestions">Questions</label><input type="number" id="testQuestions" min="1" step="1" value="5"></div>
+            <div class="form-group"><label for="testDuration">Duration</label><input type="text" id="testDuration" placeholder="10 Min" value="10 Min"></div>
+          </div>
+          <p class="small-note">Demo: the built-in mock test runs from the sample question bank. New tests appear in the list.</p>
+        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="testModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Test</button></div>
+      </form>
     </div>
   </div>
 

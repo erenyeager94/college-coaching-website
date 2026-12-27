@@ -275,7 +275,7 @@
         '<div><span class="meta-label">Timing</span><strong>' + esc(b.timing || "-") + '</strong></div>' +
         '<div><span class="meta-label">Start Date</span><strong>' + esc(b.startDate || "-") + '</strong></div>' +
         '<div><span class="meta-label">Duration</span><strong>' + esc(b.duration || "-") + '</strong></div>' +
-        '<div><span class="meta-label">Fees</span><strong>' + rupee(b.fee || 0) + '</strong></div>' +
+        '<div><span class="meta-label">Fees</span><strong>' + inr(b.fee || 0) + '</strong></div>' +
         '<div><span class="meta-label">Teacher</span><strong>' + esc(b.teacher || "-") + '</strong></div>' +
       '</div>' +
       '<div class="seat-row"><span>Seats filled</span><span>' + (total - left) + '/' + total + '</span></div>' +
@@ -339,10 +339,10 @@
         '<div class="stars">' + "★★★★★".slice(0, r.rating) + "</div><p>" + esc(r.text) + "</p></article>";
     }).join("");
 
-    $("#homeNotices").innerHTML = store.notices.slice(0, 3).map(noticeHTML).join("") || '<div class="empty-state">No notices yet.</div>';
-    var nb = $("#homeNoticeBoard"); if (nb) nb.innerHTML = store.notices.slice(0, 4).map(noticeHTML).join("") || '<div class="empty-state">No notices yet. New updates will appear here.</div>';
+    $("#homeNotices").innerHTML = store.notices.slice(0, 3).map(noticeItemHTML).join("") || '<div class="empty-state">No notices yet.</div>';
+    var nb = $("#homeNoticeBoard"); if (nb) nb.innerHTML = store.notices.slice(0, 4).map(noticeItemHTML).join("") || '<div class="empty-state">No notices yet. New updates will appear here.</div>';
 
-    $("#faqList").innerHTML = D.faqs.map(function (f, i) {
+    var faqEl = $("#homeFaq") || $("#faqList"); if (faqEl) faqEl.innerHTML = D.faqs.map(function (f, i) {
       return '<div class="faq-item' + (i === 0 ? " is-open" : "") + '">' +
         '<button class="faq-q" type="button" aria-expanded="' + (i === 0) + '"><span>' + esc(f.q) + '</span><span class="faq-icon">+</span></button>' +
         '<div class="faq-a"><p>' + esc(f.a) + "</p></div></div>";
@@ -605,6 +605,7 @@ function renderCourses() {
 
   /* ---------- Student Panel ---------- */
   var mcq = { questions: [], index: 0, answers: {}, secondsLeft: 120, timerId: null, active: false };
+  var courseFilter = "All";
   var noteFilter = "All";
 
   function demoStudent() {
@@ -860,11 +861,11 @@ function renderCourses() {
     });
     var newAdm = store.admissions.filter(function (a) { return a.status === "New"; }).length;
 
-    $("#dashStatCards").innerHTML =
-      statCard("🎓", "Total Students", String(store.students.length), store.accounts.length + " portal accounts", "#2563eb", "#dbeafe") +
-      statCard("💰", "Fees Collected", inr(totalPaid), " Paid across all students", "#059669", "#dcfce7") +
+        $("#dashStatCards").innerHTML =
+      statCard("👥", "Total Students", String(store.students.length), store.accounts.length + " portal accounts", "#2563eb", "#dbeafe") +
+      statCard("₹", "Fees Collected", inr(totalPaid), "Paid across all students", "#059669", "#dcfce7") +
       statCard("⏳", "Pending Dues", inr(totalDue), pendingCount + " student" + (pendingCount === 1 ? "" : "s") + " pending", "#d97706", "#fef3c7") +
-      statCard("📥", "Admission Entries", String(store.admissions.length), newAdm + " new to follow up", "#7c3aed", "#ede9fe");
+      statCard("📩", "Enquiries / Admissions", String(store.admissions.length), newAdm + " new to follow up", "#7c3aed", "#ede9fe");
 
     var maxCol = Math.max.apply(null, store.monthlyCollection.map(function (m) { return m.amount; }).concat([1]));
     $("#dashFeeChart").innerHTML = '<div class="bar-chart bar-chart-lg" style="grid-template-columns:repeat(' + store.monthlyCollection.length + ',1fr)">' +
@@ -903,6 +904,9 @@ function renderCourses() {
     $("#adminNoticeCountPill").textContent = store.notices.length + " notices";
     renderAdminStudents();
     renderAdminCourses();
+    renderAdminBatches();
+    renderAdminTeachers();
+    renderAdminTests();
     renderAdminAdmissions();
     $("#adminNoticesList").innerHTML = store.notices.length ? store.notices.map(function (n) {
       return '<div class="list-item"><strong>' + esc(n.title) + ' <span class="pill ' + pillForCategory(n.category) + '">' + esc(n.category || "General") + "</span></strong>" +
@@ -944,6 +948,31 @@ function renderCourses() {
         '<td><div class="row-actions"><button class="action-btn" type="button" data-course-edit="' + esc(c.id) + '">Edit</button>' +
         '<button class="action-btn danger" type="button" data-course-del="' + esc(c.id) + '">Delete</button></div></td></tr>';
     }).join("") : '<tr><td colspan="6" class="empty-state">No courses yet. Add one to get started.</td></tr>';
+  }
+  function renderAdminBatches() {
+    var body = $("#adminBatchesBody"); if (!body) return;
+    body.innerHTML = (store.batches||[]).length ? store.batches.map(function(b){
+      return '<tr><td><strong>' + esc(b.name) + '</strong></td><td>' + esc(b.exam||'') + '</td><td>' + esc(b.timing||'') + '</td><td>' + esc(b.startDate||'') + '</td><td>' + inr(b.fee||0) + '</td><td>' + esc(String(b.seatsLeft)) + '/' + esc(String(b.seatsTotal)) + '</td>' +
+        '<td><div class="row-actions"><button class="action-btn" type="button" data-batch-edit="' + esc(b.id) + '">Edit</button>' +
+        '<button class="action-btn danger" type="button" data-batch-del="' + esc(b.id) + '">Delete</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="empty-state">No batches yet.</td></tr>';
+  }
+  function renderAdminTeachers() {
+    var body = $("#adminTeachersBody"); if (!body) return;
+    body.innerHTML = (store.teachers||[]).length ? store.teachers.map(function(t){
+      return '<tr><td><img src="' + esc(t.photo||'assets/avatar-1.svg') + '" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover"></td><td><strong>' + esc(t.name) + '</strong></td><td>' + esc(t.subject||'') + '</td><td>' + esc(t.qualification||'') + '</td><td>' + esc(t.experience||'') + '</td>' +
+        '<td><div class="row-actions"><button class="action-btn" type="button" data-teacher-edit="' + esc(t.id) + '">Edit</button>' +
+        '<button class="action-btn danger" type="button" data-teacher-del="' + esc(t.id) + '">Delete</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="6" class="empty-state">No teachers yet.</td></tr>';
+  }
+  function renderAdminTests() {
+    var body = $("#adminTestsBody"); if (!body) return;
+    body.innerHTML = (store.tests||[]).length ? store.tests.map(function(t){
+      var live = (t.status||'').toLowerCase()==='live';
+      return '<tr><td><strong>' + esc(t.title) + '</strong></td><td>' + esc(t.className||'') + '</td><td>' + esc(String(t.questions||'')) + '</td><td>' + esc(t.duration||'') + '</td><td><span class="pill ' + (live?'pill-green':'pill-amber') + '">' + esc(t.status||'') + '</span></td>' +
+        '<td><div class="row-actions"><button class="action-btn" type="button" data-test-edit="' + esc(t.id) + '">Edit</button>' +
+        '<button class="action-btn danger" type="button" data-test-del="' + esc(t.id) + '">Delete</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="6" class="empty-state">No tests yet.</td></tr>';
   }
   function renderAdminAdmissions() {
     var q = ($("#admissionSearch").value || "").trim().toLowerCase();
@@ -1136,6 +1165,8 @@ function renderCourses() {
     $("#stuFormPaid").value = s ? s.feePaid : "";
     $("#stuFormGuardian").value = s ? (s.guardian || "") : "";
     $("#stuFormDue").value = s ? (s.dueDate || "") : "";
+    var attSel = $("#stuFormAttendance"); if (attSel) attSel.value = "";
+    var info = $("#stuFormAttInfo"); if (info) { var a = s ? attendanceOf(s) : null; info.textContent = a ? ("Attendance: " + a.pct + "% (" + a.present + "/" + a.total + ")") : "Use this form to manage fees and attendance (demo)."; }
     populateCourseSelects();
     $("#stuFormCourse").value = s ? s.courseId : "";
     openModal("studentModal");
@@ -1167,15 +1198,26 @@ function renderCourses() {
       dueDate: $("#stuFormDue").value.trim() || (paid >= total ? "Paid in full" : "15 Jan 2027")
     };
     var editId = $("#stuEditId").value;
+    var attMark = $("#stuFormAttendance") ? $("#stuFormAttendance").value : "";
     if (editId) {
       var existing = store.students.find(function (x) { return x.id === editId; });
-      if (existing) Object.assign(existing, data);
+      if (existing) {
+        Object.assign(existing, data);
+        if (attMark) {
+          existing.attendance = existing.attendance || [];
+          var d = today();
+          var rec = existing.attendance.find(function (r) { return r.date === d; });
+          if (rec) rec.status = attMark; else existing.attendance.push({ date: d, status: attMark });
+        }
+      }
       toast("Student updated.", "success");
     } else {
       var newId = "STU" + Math.floor(1000 + Math.random() * 9000);
       while (store.students.some(function (x) { return x.id === newId; })) newId = "STU" + Math.floor(1000 + Math.random() * 9000);
+      var att = [];
+      if (attMark) att.push({ date: today(), status: attMark });
       store.students.unshift(Object.assign({
-        id: newId, email: "", joined: today(), attendance: [], marks: []
+        id: newId, email: "", joined: today(), attendance: att, marks: []
       }, data));
       toast("Student added.", "success");
     }
@@ -1273,6 +1315,117 @@ function renderCourses() {
   }
 
   /* ---------- Event wiring ---------- */
+  /* ---------- Admin: Batches / Teachers / Tests ---------- */
+  function openBatchModal(id) {
+    var b = id ? store.batches.find(function(x){return x.id===id;}) : null;
+    $("#batchModalTitle").textContent = b ? "Edit Batch" : "Add Batch";
+    $("#batchEditId").value = b ? b.id : "";
+    $("#batchName").value = b ? b.name : "";
+    $("#batchExam").value = b ? b.exam : "";
+    $("#batchTiming").value = b ? b.timing : "";
+    $("#batchStart").value = b ? b.startDate : "";
+    $("#batchDuration").value = b ? b.duration : "";
+    $("#batchFee").value = b ? b.fee : "";
+    $("#batchTeacher").value = b ? b.teacher : "";
+    $("#batchSeatsTotal").value = b ? b.seatsTotal : 30;
+    $("#batchSeatsLeft").value = b ? b.seatsLeft : 10;
+    clearErrors($("#batchForm"));
+    openModal("batchModal");
+  }
+  function saveBatch(e) {
+    e.preventDefault();
+    var name = $("#batchName").value.trim();
+    var exam = $("#batchExam").value.trim();
+    var timing = $("#batchTiming").value.trim();
+    var start = $("#batchStart").value.trim();
+    var duration = $("#batchDuration").value.trim();
+    var fee = Number($("#batchFee").value);
+    var total = Number($("#batchSeatsTotal").value);
+    var left = Number($("#batchSeatsLeft").value);
+    var ok = true;
+    if (!name) { setError("batchName","Batch name is required."); ok=false; } else setError("batchName","");
+    if (!exam) { setError("batchExam","Class/Exam is required."); ok=false; } else setError("batchExam","");
+    if (!timing) { setError("batchTiming","Timing is required."); ok=false; } else setError("batchTiming","");
+    if (!start) { setError("batchStart","Start date is required."); ok=false; } else setError("batchStart","");
+    if (!duration) { setError("batchDuration","Duration is required."); ok=false; } else setError("batchDuration","");
+    if (!(fee >= 0)) { setError("batchFee","Enter a valid fee."); ok=false; } else setError("batchFee","");
+    if (!(total > 0)) { setError("batchSeatsTotal","Enter total seats."); ok=false; } else setError("batchSeatsTotal","");
+    if (left < 0 || left > total) { setError("batchSeatsLeft","Seats left must be between 0 and total."); ok=false; } else setError("batchSeatsLeft","");
+    if (!ok) return;
+    var id = $("#batchEditId").value;
+    var obj = { id: id || uid("B"), name:name, exam:exam, timing:timing, startDate:start, duration:duration, fee:fee, seatsTotal:total, seatsLeft:left, teacher: $("#batchTeacher").value.trim() || "TBA", status: left <= 5 ? "Filling Fast" : "Open" };
+    if (id) { store.batches = store.batches.map(function(x){ return x.id===id? obj : x; }); toast("Batch updated.","success"); }
+    else { store.batches.unshift(obj); toast("Batch added.","success"); }
+    save("batches"); closeModal("batchModal"); renderHome(); renderCourses(); renderAdminBatches();
+  }
+  function openTeacherModal(id) {
+    var t = id ? store.teachers.find(function(x){return x.id===id;}) : null;
+    $("#teacherModalTitle").textContent = t ? "Edit Teacher" : "Add Teacher";
+    $("#teacherEditId").value = t ? t.id : "";
+    $("#teacherName").value = t ? t.name : "";
+    $("#teacherSubject").value = t ? t.subject : "";
+    $("#teacherQual").value = t ? t.qualification : "";
+    $("#teacherExp").value = t ? t.experience : "";
+    $("#teacherNote").value = t ? t.note : "";
+    $("#teacherPhoto").value = "";
+    clearErrors($("#teacherForm"));
+    openModal("teacherModal");
+  }
+  function saveTeacher(e) {
+    e.preventDefault();
+    var name = $("#teacherName").value.trim();
+    var subject = $("#teacherSubject").value.trim();
+    var qual = $("#teacherQual").value.trim();
+    var exp = $("#teacherExp").value.trim();
+    var ok = true;
+    if (!name) { setError("teacherName","Name is required."); ok=false; } else setError("teacherName","");
+    if (!subject) { setError("teacherSubject","Subject is required."); ok=false; } else setError("teacherSubject","");
+    if (!qual) { setError("teacherQual","Qualification is required."); ok=false; } else setError("teacherQual","");
+    if (!exp) { setError("teacherExp","Experience is required."); ok=false; } else setError("teacherExp","");
+    if (!ok) return;
+    var id = $("#teacherEditId").value;
+    var existing = id ? store.teachers.find(function(x){return x.id===id;}) : null;
+    var obj = { id: id || uid("T"), name:name, subject:subject, qualification:qual, experience:exp, photo: existing ? existing.photo : "assets/avatar-1.svg", note: $("#teacherNote").value.trim() };
+    var file = $("#teacherPhoto").files && $("#teacherPhoto").files[0];
+    var finish = function(){
+      if (id) { store.teachers = store.teachers.map(function(x){ return x.id===id? obj : x; }); toast("Teacher updated.","success"); }
+      else { store.teachers.unshift(obj); toast("Teacher added.","success"); }
+      save("teachers"); closeModal("teacherModal"); renderHome(); renderCourses(); renderAdminTeachers();
+    };
+    if (file) {
+      if (file.size > 1024*1024) { toast("Photo is too large (max 1 MB).","error"); return; }
+      var reader = new FileReader();
+      reader.onload = function(ev){ obj.photo = ev.target.result; finish(); };
+      reader.readAsDataURL(file);
+    } else { finish(); }
+  }
+  function openTestModal(id) {
+    var t = id ? store.tests.find(function(x){return x.id===id;}) : null;
+    $("#testModalTitle").textContent = t ? "Edit Test" : "Add Test";
+    $("#testEditId").value = t ? t.id : "";
+    $("#testTitle").value = t ? t.title : "";
+    $("#testClass").value = t ? t.className : "";
+    $("#testStatus").value = t ? t.status : "Live";
+    $("#testQuestions").value = t ? t.questions : 5;
+    $("#testDuration").value = t ? t.duration : "10 Min";
+    clearErrors($("#testForm"));
+    openModal("testModal");
+  }
+  function saveTest(e) {
+    e.preventDefault();
+    var title = $("#testTitle").value.trim();
+    var cls = $("#testClass").value.trim();
+    var ok = true;
+    if (!title) { setError("testTitle","Test title is required."); ok=false; } else setError("testTitle","");
+    if (!cls) { setError("testClass","Class is required."); ok=false; } else setError("testClass","");
+    if (!ok) return;
+    var id = $("#testEditId").value;
+    var obj = { id: id || uid("TEST"), title:title, className:cls, questions:Number($("#testQuestions").value)||5, duration: $("#testDuration").value.trim()||"10 Min", status: $("#testStatus").value || "Live", type:"MCQ" };
+    if (id) { store.tests = store.tests.map(function(x){ return x.id===id? obj : x; }); toast("Test updated.","success"); }
+    else { store.tests.unshift(obj); toast("Test added.","success"); }
+    save("tests"); closeModal("testModal"); renderStudent(); renderAdminTests();
+  }
+
   function bindEvents() {
     window.addEventListener("hashchange", function () {
       showPage(VALID_PAGES.indexOf(location.hash.replace("#", "")) !== -1 ? location.hash.replace("#", "") : "home");
@@ -1290,10 +1443,10 @@ function renderCourses() {
 
     document.addEventListener("click", function (e) {
       var start = e.target.closest("[data-start-test]");
-      if (start) { e.preventDefault(); switchTab("studentTabs","mcq"); var q = $("#mcqStartCard"); if (q && !q.hidden) { /* show start */ } startMcq(); return; }
+      if (start) { e.preventDefault(); switchTab("studentTabs","mcq"); startMcq(); return; }
       var dl = e.target.closest("[data-demo-download]");
       if (dl) { e.preventDefault(); toast("Demo file: " + dl.getAttribute("data-demo-download") + " (sample).", "success"); return; }
-      var t = e.target.closest("[data-page], [data-filter], [data-note-filter], [data-apply-course], [data-apply-demo], [data-tab], [data-jump-tab], [data-view-note], [data-stu-view], [data-stu-edit], [data-stu-del], [data-stu-pay], [data-stu-remind], [data-course-edit], [data-course-del], [data-adm-del], [data-adm-view], [data-notice-del], [data-close-modal], [data-color], [data-auth-tab]");
+      var t = e.target.closest("[data-page], [data-filter], [data-note-filter], [data-apply-course], [data-apply-demo], [data-tab], [data-jump-tab], [data-view-note], [data-stu-view], [data-stu-edit], [data-stu-del], [data-stu-pay], [data-stu-remind], [data-course-edit], [data-course-del], [data-batch-edit], [data-batch-del], [data-teacher-edit], [data-teacher-del], [data-test-edit], [data-test-del], [data-adm-del], [data-adm-view], [data-notice-del], [data-close-modal], [data-color], [data-auth-tab]");
       if (!t) return;
 
       if (t.dataset.page) { e.preventDefault(); navigate(t.dataset.page); return; }
@@ -1356,6 +1509,24 @@ function renderCourses() {
           store.courses = store.courses.filter(function (x) { return x.id !== cd.id; });
           save("courses"); renderAll(); toast("Course deleted.");
         }
+        return;
+      }
+      if (t.dataset.batchEdit) { openBatchModal(t.dataset.batchEdit); return; }
+      if (t.dataset.batchDel) {
+        var bd = store.batches.find(function(x){return x.id===t.dataset.batchDel;});
+        if (bd && window.confirm("Delete batch " + bd.name + "?")) { store.batches = store.batches.filter(function(x){return x.id!==bd.id;}); save("batches"); renderHome(); renderCourses(); renderAdminBatches(); toast("Batch deleted.", "success"); }
+        return;
+      }
+      if (t.dataset.teacherEdit) { openTeacherModal(t.dataset.teacherEdit); return; }
+      if (t.dataset.teacherDel) {
+        var td = store.teachers.find(function(x){return x.id===t.dataset.teacherDel;});
+        if (td && window.confirm("Delete teacher " + td.name + "?")) { store.teachers = store.teachers.filter(function(x){return x.id!==td.id;}); save("teachers"); renderHome(); renderCourses(); renderAdminTeachers(); toast("Teacher deleted.", "success"); }
+        return;
+      }
+      if (t.dataset.testEdit) { openTestModal(t.dataset.testEdit); return; }
+      if (t.dataset.testDel) {
+        var tsd = store.tests.find(function(x){return x.id===t.dataset.testDel;});
+        if (tsd && window.confirm("Delete test " + tsd.title + "?")) { store.tests = store.tests.filter(function(x){return x.id!==tsd.id;}); save("tests"); renderStudent(); renderAdminTests(); toast("Test deleted.", "success"); }
         return;
       }
       if (t.dataset.admDel) {
@@ -1465,6 +1636,9 @@ function renderCourses() {
     $("#enquiryForm").addEventListener("submit", handleEnquirySubmit);
     $("#studentForm").addEventListener("submit", handleStudentForm);
     $("#courseForm").addEventListener("submit", handleCourseForm);
+    var batchForm = $("#batchForm"); if (batchForm) batchForm.addEventListener("submit", saveBatch);
+    var teacherForm = $("#teacherForm"); if (teacherForm) teacherForm.addEventListener("submit", saveTeacher);
+    var testForm = $("#testForm"); if (testForm) testForm.addEventListener("submit", saveTest);
     $("#noticeForm").addEventListener("submit", handleNoticeForm);
     $("#paymentForm").addEventListener("submit", handlePaymentForm);
     $("#studentSearch").addEventListener("input", renderAdminStudents);
@@ -1479,6 +1653,12 @@ function renderCourses() {
     ["#addCourseBtn", "#quickAddCourse"].forEach(function (sel) {
       $(sel).addEventListener("click", function () { switchTab("adminTabs", "courses"); openCourseModal(""); });
     });
+    var addBatchBtn = $("#addBatchBtn"); if (addBatchBtn) addBatchBtn.addEventListener("click", function(){ openBatchModal(); });
+    var addTeacherBtn = $("#addTeacherBtn"); if (addTeacherBtn) addTeacherBtn.addEventListener("click", function(){ openTeacherModal(); });
+    var addTestBtn = $("#addTestBtn"); if (addTestBtn) addTestBtn.addEventListener("click", function(){ openTestModal(); });
+    var addBatchBtn = $("#addBatchBtn"); if (addBatchBtn) addBatchBtn.addEventListener("click", function(){ openBatchModal(); });
+    var addTeacherBtn = $("#addTeacherBtn"); if (addTeacherBtn) addTeacherBtn.addEventListener("click", function(){ openTeacherModal(); });
+    var addTestBtn = $("#addTestBtn"); if (addTestBtn) addTestBtn.addEventListener("click", function(){ openTestModal(); });
     $("#quickPostNotice").addEventListener("click", function () {
       switchTab("adminTabs", "notices"); $("#noticeTitle").focus();
     });
@@ -1532,4 +1712,7 @@ function renderCourses() {
   renderAll();
   showPage(VALID_PAGES.indexOf(location.hash.replace("#", "")) !== -1 ? location.hash.replace("#", "") : "home");
 })();
+
+
+
 
