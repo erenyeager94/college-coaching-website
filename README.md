@@ -13,6 +13,7 @@ https://erenyeager94.github.io/college-coaching-website/
 | `index.html` | All public pages, student portal, admin panel and modals |
 | `style.css` | Complete responsive styling, colourful theme variables and print styles |
 | `data.js` | All dummy data (courses, batches, teachers, tests, materials, timetable, services, toppers, reviews, students, accounts, notes, notices, MCQ questions) |
+| `admin/index.html` | Standalone Admin Access page (login, one-click demo, customize, reset) |
 | `script.js` | localStorage storage, auth, validation, panels, MCQ timer, WhatsApp reminders, customization |
 | `assets/` | Self-contained SVG illustrations and avatars (no external image links) |
 
@@ -25,7 +26,7 @@ Open `index.html` in any modern browser. Double-click is enough — no server ne
 - **Rich landing page:** hero, stats, "why choose us" features, toppers, batches (timing, start date, fees, duration, seats left), teacher cards, course highlights, campus/facility gallery, full coaching-center services, admission steps, reviews, latest notices, FAQ and a CTA.
 - **Public pages:** Courses & Batches (fees, duration, batch timing, syllabus with images, batch list, teachers), Admission form with validation and demo-class booking, Contact (WhatsApp, call, map placeholder, quick enquiry).
 - **Student Portal (login/signup):** create a student account or use one-click demo login. See My Progress (attendance, marks chart, fees status, timetable), study material (notes, previous year papers, recorded lectures), notices, Test Series with a timed MCQ mock test (instant score, rank list, review), and a fee receipt you can save as PDF via Print.
-- **Admin Access page (`#adminlogin`):** a separate page (nav link: **Admin**) with an admin login form, One-Click Admin Demo, Customize Demo and Reset Demo Data. Demo admin credentials: `admin` / `admin123`. Logging out returns here.
+- **Admin page (separate file `admin/index.html`):** the user site has no Admin option in the menu. Admin entry lives on its own page with an admin login form, One-Click Admin Demo, Customize Demo and Reset Demo Data. Demo admin credentials: `admin` / `admin123`. Opening `#admin` while logged out (or clicking footer "Admin Demo") redirects here; logging out from the panel returns here.
 - **Admin Demo (one click):** dashboard totals + charts; manage students (edit, record payments, WhatsApp reminders, mark today's attendance), courses, **batches, teachers and tests (add/edit/delete)**; admission/enquiry entries with status updates; post notices (appear on Home and Student Portal); fee report export/print.
 - **Customize Demo:** change coaching name, tagline, logo, theme colour, phone, WhatsApp number, address and hours. The whole website updates instantly.
 - **Reset Demo:** restore all original dummy data.
@@ -45,7 +46,7 @@ To refresh the dummy data by hand, use the **Reset Demo** button, or clear site 
 
 ## Demo admin login
 
-Open the **Admin** page from the navigation menu (or `#adminlogin`):
+Open **`admin/index.html`** in the browser (live: `…/college-coaching-website/admin/`):
 
 - Admin ID: `admin`
 - Password: `admin123`
