@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Mentor counselling a student with a growth chart">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fce7f3"/><stop offset="1" stop-color="#ede9fe"/></linearGradient></defs>
+  <rect width="640" height="400" rx="20" fill="url(#g)"/>
+  <circle cx="100" cy="90" r="55" fill="#fbcfe8" opacity=".6"/>
+  <!-- Whiteboard -->
+  <rect x="210" y="45" width="250" height="145" rx="12" fill="#fff"/>
+  <rect x="230" y="65" width="90" height="10" rx="5" fill="#7c3aed"/>
+  <path d="M240 160l40-30 40-22 40-35 60-20" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="420" cy="53" r="7" fill="#f59e0b"/>
+  <!-- Mentor -->
+  <circle cx="140" cy="155" r="30" fill="#fed7aa"/><path d="M110 150c0-22 13-36 30-36s30 14 30 36c-10-6-20-9-30-9s-20 3-30 9z" fill="#1e293b"/>
+  <path d="M96 250c6-42 22-62 44-62s38 20 44 62z" fill="#0f766e"/>
+  <!-- Student -->
+  <circle cx="500" cy="165" r="28" fill="#fde68a"/><path d="M472 160c0-22 12-36 28-36s28 14 28 36c0 18-6 28-10 34l-4-26c-10-6-24-6-34 0l-4 26c-4-8-4-20-4-34z" fill="#3b1f1f"/>
+  <path d="M460 255c6-40 20-58 40-58s34 18 40 58z" fill="#f43f5e"/>
+  <!-- Table -->
+  <rect x="190" y="255" width="260" height="16" rx="7" fill="#1e293b"/><rect x="210" y="271" width="12" height="70" fill="#334155"/><rect x="420" y="271" width="12" height="70" fill="#334155"/>
+  <rect x="270" y="235" width="80" height="20" rx="4" fill="#2563eb"/><rect x="280" y="222" width="60" height="13" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>
+  <!-- Speech bubbles -->
+  <rect x="330" y="190" width="110" height="38" rx="12" fill="#fff"/>
+  <path d="M345 228l-10 14 26-14z" fill="#fff"/>
+  <rect x="346" y="204" width="76" height="8" rx="4" fill="#c4b5fd"/><rect x="346" y="216" width="52" height="6" rx="3" fill="#ddd6fe"/>
+</svg>

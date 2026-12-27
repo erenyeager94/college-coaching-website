@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Printed study notes, books and digital tablet">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fef9c3"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+  <rect width="640" height="400" rx="20" fill="url(#g)"/>
+  <circle cx="110" cy="100" r="50" fill="#fde68a" opacity=".7"/>
+  <!-- Book stack -->
+  <rect x="80" y="260" width="240" height="34" rx="6" fill="#2563eb"/><rect x="92" y="248" width="216" height="12" rx="3" fill="#eff6ff"/>
+  <rect x="95" y="218" width="230" height="34" rx="6" fill="#f43f5e"/><rect x="107" y="206" width="206" height="12" rx="3" fill="#fff1f2"/>
+  <rect x="110" y="176" width="220" height="34" rx="6" fill="#059669"/><rect x="122" y="164" width="196" height="12" rx="3" fill="#ecfdf5"/>
+  <!-- Open notes -->
+  <g transform="translate(70 85) rotate(-6)">
+    <rect x="0" y="0" width="180" height="140" rx="10" fill="#fff"/>
+    <rect x="20" y="22" width="80" height="10" rx="5" fill="#2563eb"/>
+    <rect x="20" y="44" width="140" height="7" rx="3.5" fill="#cbd5e1"/><rect x="20" y="60" width="120" height="7" rx="3.5" fill="#cbd5e1"/>
+    <rect x="20" y="76" width="135" height="7" rx="3.5" fill="#cbd5e1"/><rect x="20" y="92" width="100" height="7" rx="3.5" fill="#cbd5e1"/>
+    <path d="M130 112l10 10 20-24" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Tablet -->
+  <g transform="translate(340 70)">
+    <rect x="0" y="0" width="220" height="265" rx="18" fill="#0f172a"/>
+    <rect x="14" y="16" width="192" height="230" rx="10" fill="#f8fafc"/>
+    <rect x="32" y="36" width="100" height="12" rx="6" fill="#7c3aed"/>
+    <rect x="32" y="62" width="156" height="8" rx="4" fill="#c4b5fd"/><rect x="32" y="78" width="130" height="8" rx="4" fill="#ddd6fe"/>
+    <rect x="32" y="108" width="156" height="90" rx="10" fill="#ede9fe"/>
+    <rect x="48" y="150" width="22" height="36" rx="4" fill="#a78bfa"/><rect x="80" y="132" width="22" height="54" rx="4" fill="#8b5cf6"/><rect x="112" y="120" width="22" height="66" rx="4" fill="#7c3aed"/><rect x="144" y="140" width="22" height="46" rx="4" fill="#6d28d9"/>
+  </g>
+</svg>

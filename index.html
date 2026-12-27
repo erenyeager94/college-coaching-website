@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2563eb" id="metaThemeColor">
-  <meta name="description" content="A premium demo website for a coaching institute. All data is dummy data stored locally in your browser.">
+  <meta name="description" content="A colourful, premium demo website for a coaching institute with student portal, admin panel, courses, results and admissions.">
   <title>Apex Scholar Academy — Coaching Institute Demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,15 +20,12 @@
         </span>
       </a>
       <div class="header-right">
-        <span class="demo-badge" title="All data shown here is sample data saved in your browser">
-          <span class="demo-dot"></span> Demo data
-        </span>
+        <span class="demo-badge" title="All data shown here is sample data saved in your browser"><span class="demo-dot"></span> Demo data</span>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="headerMenu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-
     <div class="header-menu" id="headerMenu">
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#home" data-page="home" class="nav-link">Home</a>
@@ -37,87 +34,149 @@
         <a href="#contact" data-page="contact" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="btn btn-outline btn-sm" id="studentLoginBtn" type="button">Student Demo</button>
+        <button class="btn btn-outline btn-sm" id="studentAuthBtn" type="button">Student Login / Sign Up</button>
         <button class="btn btn-primary btn-sm" id="adminLoginBtn" type="button">Admin Demo</button>
-        <button class="btn btn-soft btn-sm" id="customizeBtn" type="button">
-          <span class="icon-swatch"></span> Customize Demo
-        </button>
+        <button class="btn btn-soft btn-sm customize-trigger" id="customizeBtn" type="button"><span class="icon-swatch"></span> Customize Demo</button>
       </div>
     </div>
   </header>
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
 
   <main id="app">
     <!-- ================= HOME PAGE ================= -->
     <section class="page is-active" id="page-home" data-view="home">
       <!-- Hero -->
       <div class="hero">
-        <div class="hero-glow"></div>
+        <div class="blob blob-1"></div><div class="blob blob-2"></div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow"><span class="demo-dot"></span> Built for serious results</span>
+            <span class="eyebrow"><span class="demo-dot"></span> Admissions Open 2026–27</span>
             <h1 data-bind="brandName">Apex Scholar Academy</h1>
             <p class="hero-tagline" data-bind="brandTagline">Clarity in Concepts. Confidence in Exams.</p>
-            <p class="hero-sub">Small batches, experienced mentors, weekly tests and personal attention — everything a student needs to turn effort into top ranks.</p>
+            <p class="hero-sub">Small batches, expert mentors, weekly tests, complete study notes and personal care — everything your child needs to score higher with confidence.</p>
             <div class="hero-buttons">
               <button class="btn btn-primary btn-lg" id="heroDemoBtn" type="button">Book Free Demo Class</button>
               <a href="#courses" class="btn btn-white btn-lg">Explore Courses</a>
             </div>
             <div class="hero-trust">
-              <div class="avatars" aria-hidden="true"><span>RS</span><span>MP</span><span>KA</span><span>+500</span></div>
-              <span>Trusted by <strong>500+ students</strong> and their families</span>
+              <div class="avatars" aria-hidden="true">
+                <img src="assets/avatar-1.svg" alt=""><img src="assets/avatar-2.svg" alt=""><img src="assets/avatar-3.svg" alt=""><span>+500</span>
+              </div>
+              <div><div class="stars-mini">★★★★★ <strong>4.9 / 5</strong></div><span>Trusted by 500+ students &amp; parents</span></div>
             </div>
           </div>
-
-          <div class="hero-card" aria-label="Institute highlights">
-            <div class="hero-card-top">
-              <span class="pill pill-light">Admissions Open 2026–27</span>
-              <span class="hero-card-icon">★</span>
-            </div>
-            <h3>Where toppers are made, not born.</h3>
-            <div class="hero-mini-stats">
-              <div><strong>98%</strong><span>Selections</span></div>
-              <div><strong>12 Yrs</strong><span>Experience</span></div>
-              <div><strong>1:20</strong><span>Student : Teacher</span></div>
-            </div>
-            <div class="hero-card-note">
-              <strong>Next Demo Class</strong>
-              <span>Saturday, 11:00 AM · Free for all students</span>
-              <button class="btn btn-primary btn-sm" id="heroCardDemoBtn" type="button">Reserve a Seat</button>
-            </div>
+          <div class="hero-visual">
+            <img src="assets/hero.svg" alt="Illustration of students studying with charts and books" class="hero-img">
+            <div class="float-card float-top"><span class="float-icon">🏆</span><div><strong>98% Selections</strong><small>Board &amp; Entrance</small></div></div>
+            <div class="float-card float-bottom"><span class="float-icon">🎓</span><div><strong>Free Demo Class</strong><small>Saturday · 11:00 AM</small></div></div>
           </div>
         </div>
       </div>
 
-      <!-- Stats -->
+      <!-- Marquee strip -->
+      <div class="ticker" aria-label="Highlights">
+        <div class="container ticker-inner">
+          <span>✦ Small Batches (Max 20)</span><span>✦ Weekly Tests &amp; Ranking</span><span>✦ Printed Notes</span>
+          <span>✦ Online + Offline</span><span>✦ Parent Progress Reports</span><span>✦ Doubt Clearing</span>
+        </div>
+      </div>
+
       <div class="container">
         <div class="stats-strip" id="homeStats"></div>
       </div>
 
-      <!-- Toppers -->
-      <section class="section container" id="toppersSection">
-        <div class="section-head">
+      <!-- Why choose us -->
+      <section class="section container" id="featuresSection">
+        <div class="section-head center">
           <div>
-            <span class="eyebrow eyebrow-sm">Our pride</span>
-            <h2>Meet Our Toppers</h2>
-            <p>Real discipline, right guidance, and consistent results year after year.</p>
+            <span class="eyebrow eyebrow-sm">Why families choose us</span>
+            <h2>More Than Just Classes</h2>
+            <p>Everything a good coaching centre should give — under one roof.</p>
           </div>
-          <a href="#admission" class="text-link">Join the next batch →</a>
         </div>
-        <div class="toppers-grid" id="homeToppers"></div>
+        <div class="features-grid" id="homeFeatures"></div>
       </section>
 
-      <!-- Courses preview -->
+      <!-- Toppers -->
       <section class="section section-alt">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow eyebrow-sm">Programs</span>
-              <h2>Courses Designed for Every Stage</h2>
-              <p>Clear syllabus, fixed batch timings and transparent fees.</p>
+              <span class="eyebrow eyebrow-sm">Our pride</span>
+              <h2>Meet Our Toppers</h2>
+              <p>Real discipline, right guidance and consistent results, year after year.</p>
             </div>
-            <a href="#courses" class="btn btn-outline">View All Courses</a>
+            <a href="#admission" class="btn btn-outline">Join the Next Batch</a>
           </div>
-          <div class="cards-grid" id="homeCourses"></div>
+          <div class="toppers-grid" id="homeToppers"></div>
+        </div>
+      </section>
+
+      <!-- Courses preview -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-sm">Programs</span>
+            <h2>Courses for Every Stage</h2>
+            <p>Clear syllabus, fixed batch timings and fully transparent fees.</p>
+          </div>
+          <a href="#courses" class="btn btn-primary">View All Courses</a>
+        </div>
+        <div class="cards-grid" id="homeCourses"></div>
+      </section>
+
+      <!-- Facilities / Gallery -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow eyebrow-sm">Our campus</span>
+              <h2>Facilities Built for Better Learning</h2>
+              <p>Smart classrooms, resource library, science lab, online live classes and more.</p>
+            </div>
+          </div>
+          <div class="gallery-grid" id="homeGallery"></div>
+        </div>
+      </section>
+
+      <!-- Everything we provide -->
+      <section class="section container">
+        <div class="section-head center">
+          <div>
+            <span class="eyebrow eyebrow-sm">Complete support</span>
+            <h2>Everything a Coaching Centre Provides</h2>
+            <p>From the first counselling call to the final exam result — we stay with the student at every step.</p>
+          </div>
+        </div>
+        <div class="services-wrap" id="homeServices"></div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <img src="assets/campus.svg" alt="Modern coaching campus building">
+            <div><span class="pill pill-violet">Infrastructure</span><h3>Safe, Focused Campus</h3><p>Spacious air-conditioned classrooms, CCTV, clean washrooms, drinking water, study area and transport routes in major areas.</p></div>
+          </article>
+          <article class="showcase-card">
+            <img src="assets/materials.svg" alt="Study notes and books">
+            <div><span class="pill pill-amber">Study Material</span><h3>Notes That Actually Help</h3><p>Chapter-wise printed notes, formula sheets, previous-year papers, workbooks, sample papers and digital PDFs.</p></div>
+          </article>
+          <article class="showcase-card">
+            <img src="assets/award.svg" alt="Trophy and scholarship certificate">
+            <div><span class="pill pill-teal">Scholarships</span><h3>Reward for Merit</h3><p>Free scholarship test every month, up to 100% fee waiver toppers, easy installment plans and sibling discounts.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Admission steps -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head center">
+            <div>
+              <span class="eyebrow eyebrow-sm">Simple process</span>
+              <h2>How Admission Works</h2>
+              <p>Four easy steps from first enquiry to the first class.</p>
+            </div>
+          </div>
+          <div class="steps-grid" id="homeSteps"></div>
         </div>
       </section>
 
@@ -125,7 +184,7 @@
       <section class="section container">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow-sm">Parents & students say</span>
+            <span class="eyebrow eyebrow-sm">Parents &amp; students say</span>
             <h2>Reviews That Matter</h2>
             <p>Sample reviews shown for this demo website.</p>
           </div>
@@ -133,13 +192,40 @@
         <div class="reviews-grid" id="homeReviews"></div>
       </section>
 
-      <!-- Home CTA -->
+      <!-- Announcements -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow eyebrow-sm">Latest updates</span>
+              <h2>Notices &amp; Announcements</h2>
+              <p>Posted from the Admin Panel — they appear here and in the Student Panel.</p>
+            </div>
+          </div>
+          <div class="home-notices" id="homeNotices"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section container">
+        <div class="section-head center">
+          <div>
+            <span class="eyebrow eyebrow-sm">Common questions</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers for parents and students.</p>
+          </div>
+        </div>
+        <div class="faq-list" id="homeFaq"></div>
+      </section>
+
+      <!-- CTA -->
       <section class="container">
         <div class="cta-banner">
+          <img src="assets/award.svg" alt="Scholarship award illustration">
           <div>
             <span class="eyebrow eyebrow-sm">Take the first step</span>
             <h2>Not sure which batch fits? Try a free class first.</h2>
-            <p>Meet the faculty, understand the teaching style, then decide.</p>
+            <p>Meet the faculty, see the teaching style and decide with confidence.</p>
           </div>
           <button class="btn btn-white btn-lg" id="bottomDemoBtn" type="button">Book Free Demo Class</button>
         </div>
@@ -152,7 +238,7 @@
         <div class="page-head">
           <span class="eyebrow eyebrow-sm">Explore programs</span>
           <h1>Courses, Fees &amp; Batch Timings</h1>
-          <p>Every course includes live classes, weekly tests, printed notes and doubt-clearing sessions.</p>
+          <p>Every course includes live classes, weekly tests, printed notes, doubt clearing and parent updates.</p>
         </div>
         <div class="filter-bar" id="courseFilters"></div>
         <div class="courses-full-grid" id="coursesGrid"></div>
@@ -167,96 +253,43 @@
           <h1>Admission &amp; Free Demo Booking</h1>
           <p>Fill the form below. Entries are saved in this browser and appear immediately in the Admin Panel.</p>
         </div>
-
         <div class="form-layout">
           <div class="card form-card">
-            <div class="card-head">
-              <h2>Student Application</h2>
-              <span class="pill" id="admissionModePill">Admission Enquiry</span>
-            </div>
+            <div class="card-head"><h2>Student Application</h2><span class="pill" id="admissionModePill">Admission Enquiry</span></div>
             <div class="notice success-box" id="admissionSuccess" hidden></div>
-
             <form id="admissionForm" novalidate>
-              <div class="form-group">
-                <label for="admName">Student Full Name <span class="req">*</span></label>
-                <input type="text" id="admName" name="name" placeholder="e.g. Rohan Verma" autocomplete="name">
-                <span class="field-error" id="err-admName"></span>
-              </div>
-
               <div class="form-row">
-                <div class="form-group">
-                  <label for="admPhone">Mobile Number <span class="req">*</span></label>
-                  <input type="tel" id="admPhone" name="phone" placeholder="10-digit number" inputmode="numeric" maxlength="10" autocomplete="tel">
-                  <span class="field-error" id="err-admPhone"></span>
-                </div>
-                <div class="form-group">
-                  <label for="admEmail">Email (optional)</label>
-                  <input type="email" id="admEmail" name="email" placeholder="student@example.com" autocomplete="email">
-                  <span class="field-error" id="err-admEmail"></span>
-                </div>
+                <div class="form-group"><label for="admName">Student Full Name <span class="req">*</span></label><input type="text" id="admName" name="name" placeholder="e.g. Rohan Verma" autocomplete="name"><span class="field-error" id="err-admName"></span></div>
+                <div class="form-group"><label for="admPhone">Mobile Number <span class="req">*</span></label><input type="tel" id="admPhone" name="phone" placeholder="10-digit number" inputmode="numeric" maxlength="10"><span class="field-error" id="err-admPhone"></span></div>
               </div>
-
               <div class="form-row">
-                <div class="form-group">
-                  <label for="admClass">Class / Level <span class="req">*</span></label>
-                  <select id="admClass" name="className">
-                    <option value="">Select class</option>
-                    <option value="Class 8">Class 8</option>
-                    <option value="Class 9">Class 9</option>
-                    <option value="Class 10">Class 10</option>
-                    <option value="Class 11">Class 11</option>
-                    <option value="Class 12">Class 12</option>
-                    <option value="Dropper">Dropper</option>
-                  </select>
-                  <span class="field-error" id="err-admClass"></span>
-                </div>
-                <div class="form-group">
-                  <label for="admCourse">Course <span class="req">*</span></label>
-                  <select id="admCourse" name="courseId">
-                    <option value="">Select course</option>
-                  </select>
-                  <span class="field-error" id="err-admCourse"></span>
-                </div>
+                <div class="form-group"><label for="admEmail">Email (optional)</label><input type="email" id="admEmail" name="email" placeholder="student@example.com" autocomplete="email"><span class="field-error" id="err-admEmail"></span></div>
+                <div class="form-group"><label for="admGuardian">Parent / Guardian Name <span class="req">*</span></label><input type="text" id="admGuardian" name="guardian" placeholder="e.g. Mr. Verma"><span class="field-error" id="err-admGuardian"></span></div>
               </div>
-
               <div class="form-row">
-                <div class="form-group">
-                  <label for="admGuardian">Parent / Guardian Name <span class="req">*</span></label>
-                  <input type="text" id="admGuardian" name="guardian" placeholder="e.g. Mr. Verma" autocomplete="name">
-                  <span class="field-error" id="err-admGuardian"></span>
-                </div>
-                <div class="form-group">
-                  <label for="admMode">Preferred Mode</label>
-                  <select id="admMode" name="mode">
-                    <option value="Offline">Offline (Classroom)</option>
-                    <option value="Online">Online (Live)</option>
-                  </select>
-                </div>
+                <div class="form-group"><label for="admClass">Class / Level <span class="req">*</span></label><select id="admClass" name="className"><option value="">Select class</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 / Dropper</option><option>Dropper</option></select><span class="field-error" id="err-admClass"></span></div>
+                <div class="form-group"><label for="admCourse">Course <span class="req">*</span></label><select id="admCourse" name="courseId"><option value="">Select course</option></select><span class="field-error" id="err-admCourse"></span></div>
               </div>
-
-              <label class="check-row">
-                <input type="checkbox" id="admDemoOnly" name="demoOnly">
-                <span>I only want to book a <strong>Free Demo Class</strong> (not full admission yet)</span>
-              </label>
+              <div class="form-row">
+                <div class="form-group"><label for="admMode">Preferred Mode</label><select id="admMode"><option>Offline (Classroom)</option><option>Online (Live)</option></select></div>
+                <div class="form-group"><label for="admTiming">Preferred Batch Time</label><select id="admTiming"><option>Morning (8 AM – 11 AM)</option><option>Afternoon (12 PM – 3 PM)</option><option>Evening (4 PM – 7 PM)</option></select></div>
+              </div>
+              <div class="form-group"><label for="admSchool">Previous School / Board (optional)</label><input type="text" id="admSchool" placeholder="e.g. CBSE, Delhi Public School"></div>
+              <label class="check-row"><input type="checkbox" id="admDemoOnly" name="demoOnly"><span>I only want to book a <strong>Free Demo Class</strong> (not full admission yet)</span></label>
+              <label class="check-row"><input type="checkbox" id="admConsent" name="consent"><span>I agree to be contacted by the institute about this enquiry. <span class="req">*</span></span></label>
               <span class="field-error" id="err-admConsent"></span>
-
-              <label class="check-row">
-                <input type="checkbox" id="admConsent" name="consent">
-                <span>I agree to be contacted by the institute about this enquiry. <span class="req">*</span></span>
-              </label>
-
               <button class="btn btn-primary btn-lg btn-block" type="submit" id="admissionSubmitBtn">Submit Application</button>
               <p class="form-footnote">This is a demo form. Data stays in your browser's localStorage only.</p>
             </form>
           </div>
-
           <aside class="admission-side">
             <div class="card side-card">
-              <h3>How Admission Works</h3>
+              <h3>4 Steps to Join</h3>
               <ol class="steps">
                 <li><span>1</span><div><strong>Fill the form</strong><p>Share basic student and contact details.</p></div></li>
                 <li><span>2</span><div><strong>Attend a free demo</strong><p>Experience a live class with our faculty.</p></div></li>
-                <li><span>3</span><div><strong>Choose your batch</strong><p>Get guidance on the right course and timings.</p></div></li>
+                <li><span>3</span><div><strong>Take a scholarship test</strong><p>Get a fee waiver based on your performance.</p></div></li>
+                <li><span>4</span><div><strong>Choose your batch</strong><p>Get notes, test series and student portal access.</p></div></li>
               </ol>
             </div>
             <div class="card side-card side-highlight">
@@ -278,42 +311,41 @@
         <div class="page-head">
           <span class="eyebrow eyebrow-sm">Get in touch</span>
           <h1>Visit Us or Say Hello</h1>
-          <p>We are happy to answer questions about batches, fees and demo classes.</p>
+          <p>We are happy to answer questions about batches, fees, scholarships and demo classes.</p>
         </div>
-
         <div class="contact-grid">
           <div class="contact-info">
-            <div class="card contact-card">
-              <div class="contact-icon">✉</div>
-              <div><h3>Address</h3><p data-bind="address">2nd Floor, Knowledge Plaza, Main Road, Sector 14, Gurugram</p></div>
-            </div>
-            <div class="card contact-card">
-              <div class="contact-icon">☎</div>
-              <div><h3>Phone</h3><p data-bind="phone">+91 98765 43210</p></div>
-            </div>
-            <div class="card contact-card">
-              <div class="contact-icon">◷</div>
-              <div><h3>Opening Hours</h3><p data-bind="hours">Mon – Sat: 8:00 AM – 8:00 PM | Sun: 9:00 AM – 2:00 PM</p></div>
-            </div>
+            <div class="card contact-card"><div class="contact-icon c-blue">📍</div><div><h3>Address</h3><p data-bind="address"></p><small class="landmark">Near Metro Station · Ample parking available</small></div></div>
+            <div class="card contact-card"><div class="contact-icon c-green">☎</div><div><h3>Phone</h3><p data-bind="phone"></p></div></div>
+            <div class="card contact-card"><div class="contact-icon c-amber">✉</div><div><h3>Email</h3><p>hello@apexscholar.demo</p></div></div>
+            <div class="card contact-card"><div class="contact-icon c-violet">◷</div><div><h3>Opening Hours</h3><p data-bind="hours"></p></div></div>
             <div class="stack-buttons contact-actions">
               <a class="btn btn-primary btn-lg" id="contactWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
               <a class="btn btn-outline btn-lg" id="contactCall" href="#">Call Now</a>
             </div>
           </div>
-
-          <div class="map-card" aria-label="Map placeholder">
-            <div class="map-grid"></div>
-            <div class="map-road map-road-1"></div>
-            <div class="map-road map-road-2"></div>
-            <div class="map-road map-road-3"></div>
-            <div class="map-pin">
-              <span class="map-pin-dot">●</span>
-              <div class="map-pin-label">
-                <strong data-bind="brandName">Apex Scholar Academy</strong>
-                <small data-bind="address">2nd Floor, Knowledge Plaza, Main Road, Sector 14, Gurugram</small>
+          <div class="contact-right">
+            <div class="map-card" aria-label="Map placeholder">
+              <div class="map-grid"></div>
+              <div class="map-road map-road-1"></div><div class="map-road map-road-2"></div><div class="map-road map-road-3"></div>
+              <div class="map-pin">
+                <span class="map-pin-dot">●</span>
+                <div class="map-pin-label"><strong data-bind="brandName"></strong><small data-bind="address"></small></div>
               </div>
+              <div class="map-tag">Map placeholder · Replace with Google Maps embed</div>
             </div>
-            <div class="map-tag">Map placeholder · Replace with Google Maps embed</div>
+            <div class="card quick-enquiry">
+              <div class="card-head"><h2>Quick Enquiry</h2><span class="pill">Instant save</span></div>
+              <div class="notice success-box" id="enquirySuccess" hidden></div>
+              <form id="enquiryForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group"><label for="enqName">Your Name <span class="req">*</span></label><input type="text" id="enqName" placeholder="Full name"><span class="field-error" id="err-enqName"></span></div>
+                  <div class="form-group"><label for="enqPhone">Mobile <span class="req">*</span></label><input type="tel" id="enqPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"><span class="field-error" id="err-enqPhone"></span></div>
+                </div>
+                <div class="form-group"><label for="enqMessage">Your Question</label><textarea id="enqMessage" rows="2" placeholder="Ask about fees, batches or demo class..."></textarea></div>
+                <button class="btn btn-primary btn-block" type="submit">Send Enquiry</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -324,12 +356,15 @@
       <div class="panel-wrap">
         <div class="container">
           <div class="panel-head">
-            <div>
-              <span class="eyebrow eyebrow-sm">Student login · One-click demo</span>
-              <h1>Welcome, <span id="studentName">Aarav Sharma</span></h1>
-              <p id="studentMeta">Class 12 · Science · Demo Student Account</p>
+            <div class="panel-identity">
+              <img src="assets/avatar-1.svg" alt="Student avatar" class="panel-avatar" id="studentAvatar">
+              <div>
+                <span class="eyebrow eyebrow-sm">Student Portal · <span id="studentAccountType">Demo Account</span></span>
+                <h1>Welcome, <span id="studentName">Aarav Sharma</span></h1>
+                <p id="studentMeta">Class 12 · Demo Student Account</p>
+              </div>
             </div>
-            <button class="btn btn-outline btn-sm" id="studentLogoutBtn" type="button">Exit Student Panel</button>
+            <button class="btn btn-outline btn-sm" id="studentLogoutBtn" type="button">Log Out</button>
           </div>
 
           <div class="tabs" id="studentTabs" role="tablist">
@@ -338,37 +373,16 @@
             <button class="tab" data-tab="notes" type="button">Notes</button>
             <button class="tab" data-tab="notices" type="button">Notices</button>
             <button class="tab" data-tab="receipt" type="button">Fee Receipt</button>
+            <button class="tab" data-tab="profile" type="button">My Profile</button>
           </div>
 
-          <!-- Student: Overview -->
+          <!-- Overview -->
           <div class="tab-panel is-active" data-tab-content="overview">
-            <div class="dashboard-grid">
-              <div class="card stat-card">
-                <span class="stat-label">Attendance</span>
-                <strong class="stat-value" id="stuAttendancePct">92%</strong>
-                <div class="progress"><div class="progress-bar" id="stuAttendanceBar" style="width:92%"></div></div>
-                <small id="stuAttendanceDetail">22 present · 2 absent this month</small>
-              </div>
-              <div class="card stat-card">
-                <span class="stat-label">Average Test Score</span>
-                <strong class="stat-value" id="stuAvgMarks">86%</strong>
-                <small id="stuTestsCount">Based on 4 tests</small>
-              </div>
-              <div class="card stat-card">
-                <span class="stat-label">Fees Status</span>
-                <strong class="stat-value" id="stuFeeStatus">Paid</strong>
-                <small id="stuFeeDetail">Paid ₹18,000 of ₹24,000</small>
-              </div>
-              <div class="card stat-card">
-                <span class="stat-label">Notices</span>
-                <strong class="stat-value" id="stuNoticeCount">3</strong>
-                <small>Latest updates from the institute</small>
-              </div>
-            </div>
-
+            <div class="dashboard-grid" id="stuStatCards"></div>
             <div class="two-col">
               <div class="card">
-                <div class="card-head"><h2>Test Marks</h2><span class="pill">Recent</span></div>
+                <div class="card-head"><h2>Test Marks</h2><span class="pill pill-blue">Progress</span></div>
+                <div id="stuMarksChart" class="marks-chart"></div>
                 <div class="table-scroll">
                   <table class="data-table">
                     <thead><tr><th>Test</th><th>Subject</th><th>Score</th><th>%</th></tr></thead>
@@ -381,34 +395,29 @@
                 <div id="stuOverviewNotices" class="list-stack"></div>
               </div>
             </div>
-
             <div class="card">
               <div class="card-head"><h2>Fees Summary</h2><button class="btn btn-primary btn-sm" data-jump-tab="receipt" type="button">View Fee Receipt</button></div>
               <div id="stuFeeBox" class="fee-box"></div>
             </div>
           </div>
 
-          <!-- Student: MCQ Test -->
+          <!-- MCQ -->
           <div class="tab-panel" data-tab-content="mcq">
             <div class="mcq-layout">
               <div class="card mcq-card" id="mcqStartCard">
                 <span class="eyebrow eyebrow-sm">Online assessment</span>
                 <h2>Quick MCQ Test</h2>
-                <p>5 questions · 2 minutes · Instant score and rank.</p>
+                <p>5 questions · 2 minutes · Instant score, rank and answers.</p>
                 <ul class="clean-list">
-                  <li>One correct answer per question.</li>
-                  <li>Timer starts when you press Start and submits automatically at 00:00.</li>
+                  <li>One correct answer per question from Maths, Science and Reasoning.</li>
+                  <li>The timer starts when you press Start and submits automatically at 00:00.</li>
                   <li>Your best score is saved in this browser.</li>
                 </ul>
                 <p class="best-score" id="mcqBestScore"></p>
                 <button class="btn btn-primary btn-lg" id="mcqStartBtn" type="button">Start Test</button>
               </div>
-
               <div class="card mcq-card" id="mcqQuizCard" hidden>
-                <div class="mcq-topbar">
-                  <span id="mcqProgress">Question 1 of 5</span>
-                  <span class="timer" id="mcqTimer">02:00</span>
-                </div>
+                <div class="mcq-topbar"><span id="mcqProgress">Question 1 of 5</span><span class="timer" id="mcqTimer">02:00</span></div>
                 <div class="progress"><div class="progress-bar" id="mcqProgressbar" style="width:20%"></div></div>
                 <h3 id="mcqQuestionText"></h3>
                 <div class="options" id="mcqOptions"></div>
@@ -418,7 +427,6 @@
                   <button class="btn btn-primary" id="mcqSubmitBtn" type="button" hidden>Submit Test</button>
                 </div>
               </div>
-
               <div class="card mcq-card" id="mcqResultCard" hidden>
                 <span class="eyebrow eyebrow-sm">Test completed</span>
                 <h2 id="mcqResultHeadline"></h2>
@@ -426,28 +434,31 @@
                 <p id="mcqResultRank"></p>
                 <div class="card-head"><h3>Leaderboard (Demo)</h3></div>
                 <div id="mcqLeaderboard" class="leaderboard"></div>
+                <div class="card-head"><h3>Answer Review</h3></div>
+                <div id="mcqReview" class="list-stack"></div>
                 <button class="btn btn-primary btn-lg" id="mcqRetakeBtn" type="button">Retake Test</button>
               </div>
             </div>
           </div>
 
-          <!-- Student: Notes -->
+          <!-- Notes -->
           <div class="tab-panel" data-tab-content="notes">
             <div class="card">
               <div class="card-head"><h2>Study Notes</h2><span class="pill" id="notesCountPill"></span></div>
+              <div class="filter-bar" id="noteFilters"></div>
               <div class="notes-grid" id="stuNotesGrid"></div>
             </div>
           </div>
 
-          <!-- Student: Notices -->
+          <!-- Notices -->
           <div class="tab-panel" data-tab-content="notices">
             <div class="card">
-              <div class="card-head"><h2>Notices &amp; Announcements</h2><span class="pill">Live from Admin</span></div>
+              <div class="card-head"><h2>Notices &amp; Announcements</h2><span class="pill pill-blue">Live from Admin</span></div>
               <div id="stuNoticesList" class="list-stack"></div>
             </div>
           </div>
 
-          <!-- Student: Fee Receipt -->
+          <!-- Fee Receipt -->
           <div class="tab-panel" data-tab-content="receipt">
             <div class="receipt-toolbar">
               <p>Print this receipt or choose <strong>"Save as PDF"</strong> in your browser's print window.</p>
@@ -457,27 +468,27 @@
               <div class="receipt-header">
                 <div class="receipt-brand">
                   <span class="brand-logo" data-bind="logo">A</span>
-                  <div>
-                    <h2 data-bind="brandName">Apex Scholar Academy</h2>
-                    <p data-bind="address">2nd Floor, Knowledge Plaza, Main Road, Sector 14, Gurugram</p>
-                  </div>
+                  <div><h2 data-bind="brandName"></h2><p data-bind="address"></p></div>
                 </div>
-                <div class="receipt-title">
-                  <h3>FEE RECEIPT</h3>
-                  <span id="receiptNo">RCPT-2026-1001</span>
-                </div>
+                <div class="receipt-title"><h3>FEE RECEIPT</h3><span id="receiptNo"></span></div>
               </div>
               <div class="receipt-meta" id="receiptMeta"></div>
-              <table class="receipt-table">
-                <thead><tr><th>Description</th><th>Amount</th></tr></thead>
-                <tbody id="receiptRows"></tbody>
-              </table>
+              <table class="receipt-table"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody id="receiptRows"></tbody></table>
               <div class="receipt-total" id="receiptTotal"></div>
               <div class="receipt-footer">
-                <p>Thank you for choosing <span data-bind="brandName">Apex Scholar Academy</span>.</p>
+                <p>Thank you for choosing <span data-bind="brandName"></span>.</p>
                 <p>This is a computer-generated dummy receipt for demo purposes.</p>
                 <div class="receipt-sign">Authorised Signatory</div>
               </div>
+            </div>
+            <div class="card" style="margin-top:20px"><div class="card-head"><h2>Payment History</h2></div><div id="stuPaymentHistory" class="list-stack"></div></div>
+          </div>
+
+          <!-- Profile -->
+          <div class="tab-panel" data-tab-content="profile">
+            <div class="card profile-card">
+              <div class="card-head"><h2>My Profile</h2><button class="btn btn-outline btn-sm" id="profileLogoutBtn" type="button">Log Out</button></div>
+              <div id="stuProfileInfo" class="profile-grid"></div>
             </div>
           </div>
         </div>
@@ -489,12 +500,15 @@
       <div class="panel-wrap">
         <div class="container">
           <div class="panel-head">
-            <div>
-              <span class="eyebrow eyebrow-sm">Admin login · One-click demo</span>
-              <h1>Institute Dashboard</h1>
-              <p>Manage students, courses, admissions and notices. Changes save automatically.</p>
+            <div class="panel-identity">
+              <span class="admin-avatar">⚙</span>
+              <div>
+                <span class="eyebrow eyebrow-sm">Admin Portal · Demo Session</span>
+                <h1>Institute Dashboard</h1>
+                <p>Manage students, fees, courses, admissions and notices. Everything saves automatically.</p>
+              </div>
             </div>
-            <button class="btn btn-outline btn-sm" id="adminLogoutBtn" type="button">Exit Admin Panel</button>
+            <button class="btn btn-outline btn-sm" id="adminLogoutBtn" type="button">Log Out</button>
           </div>
 
           <div class="tabs" id="adminTabs" role="tablist">
@@ -503,39 +517,51 @@
             <button class="tab" data-tab="courses" type="button">Courses</button>
             <button class="tab" data-tab="admissions" type="button">Admissions</button>
             <button class="tab" data-tab="notices" type="button">Notices</button>
+            <button class="tab" data-tab="reports" type="button">Reports</button>
           </div>
 
-          <!-- Admin: Dashboard -->
+          <!-- Dashboard -->
           <div class="tab-panel is-active" data-tab-content="dashboard">
-            <div class="dashboard-grid">
-              <div class="card stat-card"><span class="stat-label">Total Students</span><strong class="stat-value" id="dashStudents">0</strong><small>Active in demo records</small></div>
-              <div class="card stat-card"><span class="stat-label">Admissions / Enquiries</span><strong class="stat-value" id="dashAdmissions">0</strong><small>From the admission form</small></div>
-              <div class="card stat-card"><span class="stat-label">Fees Paid</span><strong class="stat-value" id="dashPaid">₹0</strong><small>Collected so far</small></div>
-              <div class="card stat-card"><span class="stat-label">Fees Pending</span><strong class="stat-value" id="dashPending">₹0</strong><small id="dashPendingCount">0 students pending</small></div>
+            <div class="dashboard-grid" id="dashStatCards"></div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head"><h2>Monthly Fee Collection</h2><span class="pill pill-blue">Demo chart</span></div>
+                <div id="dashFeeChart" class="bar-chart bar-chart-lg"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2>Students per Course</h2><span class="pill pill-teal">Distribution</span></div>
+                <div id="dashCourseChart" class="list-stack"></div>
+              </div>
             </div>
             <div class="two-col">
               <div class="card">
-                <div class="card-head"><h2>Recent Admission Entries</h2><button class="text-link" data-jump-tab="admissions" type="button">View all →</button></div>
-                <div id="dashRecentAdmissions" class="list-stack"></div>
+                <div class="card-head"><h2>Pending Fees</h2><button class="btn btn-soft btn-sm" id="quickRemindAll" type="button">WhatsApp All</button></div>
+                <div class="table-scroll"><table class="data-table"><thead><tr><th>Student</th><th>Due</th><th>Due Date</th><th>Action</th></tr></thead><tbody id="dashPendingBody"></tbody></table></div>
               </div>
               <div class="card">
                 <div class="card-head"><h2>Quick Actions</h2></div>
                 <div class="stack-buttons">
                   <button class="btn btn-primary" id="quickAddStudent" type="button">+ Add Student</button>
-                  <button class="btn btn-outline" id="quickPostNotice" type="button">Post a Notice</button>
-                  <button class="btn btn-soft" id="quickRemindAll" type="button">WhatsApp All Pending Fees</button>
+                  <button class="btn btn-outline" id="quickAddCourse" type="button">+ Add Course</button>
+                  <button class="btn btn-soft" id="quickPostNotice" type="button">Post a Notice</button>
+                  <button class="btn btn-outline" id="quickViewAdmissions" type="button">Check New Admissions</button>
                 </div>
               </div>
             </div>
+            <div class="card">
+              <div class="card-head"><h2>Recent Admission Entries</h2><button class="text-link" data-jump-tab="admissions" type="button">View all →</button></div>
+              <div id="dashRecentAdmissions" class="list-stack"></div>
+            </div>
           </div>
 
-          <!-- Admin: Students -->
+          <!-- Students -->
           <div class="tab-panel" data-tab-content="students">
             <div class="card">
               <div class="card-head">
                 <h2>Students</h2>
                 <div class="head-actions">
                   <input type="search" id="studentSearch" class="search-input" placeholder="Search name, class, phone">
+                  <select id="studentFeeFilter" class="filter-select"><option value="All">All Fees</option><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
                   <button class="btn btn-primary btn-sm" id="addStudentBtn" type="button">+ Add Student</button>
                 </div>
               </div>
@@ -548,13 +574,10 @@
             </div>
           </div>
 
-          <!-- Admin: Courses -->
+          <!-- Courses -->
           <div class="tab-panel" data-tab-content="courses">
             <div class="card">
-              <div class="card-head">
-                <h2>Courses</h2>
-                <button class="btn btn-primary btn-sm" id="addCourseBtn" type="button">+ Add Course</button>
-              </div>
+              <div class="card-head"><h2>Courses</h2><button class="btn btn-primary btn-sm" id="addCourseBtn" type="button">+ Add Course</button></div>
               <div class="table-scroll">
                 <table class="data-table">
                   <thead><tr><th>Course</th><th>Class</th><th>Fee</th><th>Duration</th><th>Batch Timing</th><th>Actions</th></tr></thead>
@@ -564,43 +587,70 @@
             </div>
           </div>
 
-          <!-- Admin: Admissions -->
+          <!-- Admissions -->
           <div class="tab-panel" data-tab-content="admissions">
             <div class="card">
-              <div class="card-head"><h2>Admission Form Entries</h2><span class="pill" id="admissionCountPill"></span></div>
+              <div class="card-head">
+                <h2>Admission Form Entries</h2>
+                <div class="head-actions">
+                  <input type="search" id="admissionSearch" class="search-input" placeholder="Search name or phone">
+                  <select id="admissionStatusFilter" class="filter-select"><option value="All">All Status</option><option>New</option><option>Contacted</option><option>Converted</option></select>
+                  <span class="pill" id="admissionCountPill"></span>
+                </div>
+              </div>
               <div class="table-scroll">
                 <table class="data-table">
-                  <thead><tr><th>Date</th><th>Student</th><th>Contact</th><th>Course / Type</th><th>Status</th><th>Action</th></tr></thead>
+                  <thead><tr><th>Date</th><th>Student</th><th>Contact</th><th>Course / Type</th><th>Status</th><th>Actions</th></tr></thead>
                   <tbody id="adminAdmissionsBody"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- Admin: Notices -->
+          <!-- Notices -->
           <div class="tab-panel" data-tab-content="notices">
             <div class="two-col">
               <div class="card">
                 <div class="card-head"><h2>Post a New Notice</h2></div>
                 <form id="noticeForm" novalidate>
-                  <div class="form-group">
-                    <label for="noticeTitle">Notice Title <span class="req">*</span></label>
-                    <input type="text" id="noticeTitle" placeholder="e.g. Unit Test on Saturday">
-                    <span class="field-error" id="err-noticeTitle"></span>
+                  <div class="form-group"><label for="noticeTitle">Notice Title <span class="req">*</span></label><input type="text" id="noticeTitle" placeholder="e.g. Unit Test on Saturday"><span class="field-error" id="err-noticeTitle"></span></div>
+                  <div class="form-row">
+                    <div class="form-group"><label for="noticeCategory">Category</label><select id="noticeCategory"><option>General</option><option>Exam</option><option>Event</option><option>Fee</option><option>Holiday</option></select></div>
+                    <div class="form-group"><label for="noticeTarget">For</label><select id="noticeTarget"><option value="All">All Students</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 / Dropper</option><option>Dropper</option></select></div>
                   </div>
-                  <div class="form-group">
-                    <label for="noticeBody">Message <span class="req">*</span></label>
-                    <textarea id="noticeBody" rows="4" placeholder="Write the notice for students..."></textarea>
-                    <span class="field-error" id="err-noticeBody"></span>
-                  </div>
+                  <div class="form-group"><label for="noticeBody">Message <span class="req">*</span></label><textarea id="noticeBody" rows="4" placeholder="Write the notice for students..."></textarea><span class="field-error" id="err-noticeBody"></span></div>
                   <button class="btn btn-primary btn-block" type="submit">Post Notice</button>
-                  <p class="form-footnote">Posted notices appear instantly in the Student Panel → Notices.</p>
+                  <p class="form-footnote">Posted notices appear instantly on the Home page and in the Student Panel.</p>
                 </form>
               </div>
               <div class="card">
                 <div class="card-head"><h2>Posted Notices</h2><span class="pill" id="adminNoticeCountPill"></span></div>
                 <div id="adminNoticesList" class="list-stack"></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Reports -->
+          <div class="tab-panel" data-tab-content="reports">
+            <div class="card">
+              <div class="card-head">
+                <h2>Fee Payment History</h2>
+                <div class="head-actions">
+                  <button class="btn btn-outline btn-sm" id="exportDataBtn" type="button">Export JSON</button>
+                  <button class="btn btn-primary btn-sm" id="printReportBtn" type="button">Print Report</button>
+                  <button class="btn btn-danger-outline btn-sm" id="reportsResetBtn" type="button">Reset Demo</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Date</th><th>Student</th><th>Amount</th><th>Mode</th><th>Receipt No.</th></tr></thead>
+                  <tbody id="adminPaymentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card" id="printableReport" style="margin-top:20px">
+              <div class="card-head"><h2>Demo Summary Report</h2><span class="pill">Generated <span id="reportDate"></span></span></div>
+              <div id="reportSummary" class="report-summary"></div>
             </div>
           </div>
         </div>
@@ -614,35 +664,85 @@
       <div>
         <a href="#home" class="brand brand-footer">
           <span class="brand-logo" data-bind="logo">A</span>
-          <span class="brand-text"><strong data-bind="brandName">Apex Scholar Academy</strong><small data-bind="brandTagline">Clarity in Concepts. Confidence in Exams.</small></span>
+          <span class="brand-text"><strong data-bind="brandName"></strong><small data-bind="brandTagline"></small></span>
         </a>
-        <p class="footer-about">A sample coaching institute website built with plain HTML, CSS and JavaScript. All information shown is dummy data.</p>
+        <p class="footer-about">A sample coaching institute website built with plain HTML, CSS and JavaScript. All names, numbers and results shown here are dummy data.</p>
         <span class="demo-badge"><span class="demo-dot"></span> Demo data</span>
       </div>
       <div>
         <h4>Quick Links</h4>
-        <div class="footer-links">
-          <a href="#home">Home</a><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="#contact">Contact</a>
-        </div>
+        <div class="footer-links"><a href="#home">Home</a><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="#contact">Contact</a></div>
+      </div>
+      <div>
+        <h4>What We Offer</h4>
+        <div class="footer-links"><span>Board Exam Prep</span><span>JEE / NEET Batches</span><span>Foundation Classes</span><span>Weekly Tests &amp; Notes</span></div>
       </div>
       <div>
         <h4>Demo Controls</h4>
         <div class="footer-links">
+          <button class="footer-btn" id="footerStudentBtn" type="button">Student Login / Sign Up</button>
+          <button class="footer-btn" id="footerAdminBtn" type="button">Admin Demo</button>
           <button class="footer-btn" id="footerCustomizeBtn" type="button">Customize Demo</button>
           <button class="footer-btn" id="footerResetBtn" type="button">Reset Demo</button>
-          <button class="footer-btn" id="footerStudentBtn" type="button">Student Panel</button>
-          <button class="footer-btn" id="footerAdminBtn" type="button">Admin Panel</button>
         </div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="footerYear">2026</span> <span data-bind="brandName">Apex Scholar Academy</span> · Demo Website</span>
+      <span>© <span id="footerYear"></span> <span data-bind="brandName"></span> · Demo Website</span>
       <span>Made with HTML, CSS &amp; JavaScript · Data saved locally</span>
     </div>
   </footer>
 
-  <!-- ================= MODALS ================= -->
-  <!-- Customize Demo -->
+  <!-- ================= STUDENT AUTH MODAL ================= -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-head">
+        <div><h2 id="authTitle">Student Portal</h2><p>Log in or create a demo student account. Saved in this browser.</p></div>
+        <button class="modal-close" data-close-modal="authModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="tabs auth-tabs" id="authTabs">
+        <button class="tab is-active" data-auth-tab="login" type="button">Log In</button>
+        <button class="tab" data-auth-tab="signup" type="button">Sign Up</button>
+      </div>
+      <div class="auth-panel is-active" data-auth-content="login">
+        <form id="loginForm" novalidate>
+          <div class="modal-body">
+            <div class="notice error-box" id="loginError" hidden></div>
+            <div class="form-group"><label for="loginId">Mobile Number or Email</label><input type="text" id="loginId" placeholder="9876543210 or student@example.com"><span class="field-error" id="err-loginId"></span></div>
+            <div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Enter password"><span class="field-error" id="err-loginPassword"></span></div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Log In</button>
+            <button class="btn btn-soft btn-block" id="oneClickStudentBtn" type="button">One-Click Demo Student Login</button>
+            <p class="auth-hint">Demo credentials: <strong>9876543210</strong> / <strong>demo1234</strong></p>
+          </div>
+        </form>
+      </div>
+      <div class="auth-panel" data-auth-content="signup">
+        <form id="signupForm" novalidate>
+          <div class="modal-body">
+            <div class="notice error-box" id="signupError" hidden></div>
+            <div class="form-row">
+              <div class="form-group"><label for="signName">Full Name <span class="req">*</span></label><input type="text" id="signName" placeholder="Your name"><span class="field-error" id="err-signName"></span></div>
+              <div class="form-group"><label for="signPhone">Mobile Number <span class="req">*</span></label><input type="tel" id="signPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"><span class="field-error" id="err-signPhone"></span></div>
+            </div>
+            <div class="form-group"><label for="signEmail">Email <span class="req">*</span></label><input type="email" id="signEmail" placeholder="you@example.com"><span class="field-error" id="err-signEmail"></span></div>
+            <div class="form-row">
+              <div class="form-group"><label for="signPassword">Password <span class="req">*</span></label><input type="password" id="signPassword" placeholder="At least 6 characters"><span class="field-error" id="err-signPassword"></span></div>
+              <div class="form-group"><label for="signConfirm">Confirm Password <span class="req">*</span></label><input type="password" id="signConfirm" placeholder="Repeat password"><span class="field-error" id="err-signConfirm"></span></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="signClass">Class <span class="req">*</span></label><select id="signClass"><option value="">Select class</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 / Dropper</option><option>Dropper</option></select><span class="field-error" id="err-signClass"></span></div>
+              <div class="form-group"><label for="signCourse">Course <span class="req">*</span></label><select id="signCourse"><option value="">Select course</option></select><span class="field-error" id="err-signCourse"></span></div>
+            </div>
+            <div class="form-group"><label for="signGuardian">Parent / Guardian Name</label><input type="text" id="signGuardian" placeholder="Optional"></div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create Student Account</button>
+            <p class="auth-hint">Your account is added to the Admin Panel as a new student automatically.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOMIZE DEMO ================= -->
   <div class="modal-backdrop" id="customizeModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
       <div class="modal-head">
@@ -650,64 +750,36 @@
         <button class="modal-close" data-close-modal="customizeModal" type="button" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
-          <label for="setName">Coaching Name</label>
-          <input type="text" id="setName" placeholder="Your Institute Name">
-        </div>
-        <div class="form-group">
-          <label for="setTagline">Tagline</label>
-          <input type="text" id="setTagline" placeholder="Short tagline">
-        </div>
-        <div class="form-group">
-          <label>Theme Color</label>
-          <div class="color-row">
-            <div class="swatches" id="colorSwatches"></div>
-            <input type="color" id="setColor" value="#2563eb" aria-label="Choose custom theme color">
-          </div>
-        </div>
+        <div class="form-group"><label for="setName">Coaching Name</label><input type="text" id="setName" placeholder="Your Institute Name"></div>
+        <div class="form-group"><label for="setTagline">Tagline</label><input type="text" id="setTagline" placeholder="Short tagline"></div>
+        <div class="form-group"><label>Theme Color</label><div class="color-row"><div class="swatches" id="colorSwatches"></div><input type="color" id="setColor" value="#2563eb" aria-label="Choose custom theme color"></div></div>
         <div class="form-group">
           <label for="setLogo">Logo (optional image)</label>
           <div class="logo-row">
-            <div class="logo-preview" id="logoPreview">A</div>
-            <div class="logo-controls">
-              <input type="file" id="setLogo" accept="image/*">
-              <button class="btn btn-outline btn-sm" id="removeLogoBtn" type="button">Remove Logo</button>
-              <small>PNG, JPG or SVG up to 1 MB. Without a logo, the first letter is shown.</small>
-            </div>
+            <div class="logo-preview" id="logoPreview" data-bind="logo">A</div>
+            <div class="logo-controls"><input type="file" id="setLogo" accept="image/*"><button class="btn btn-outline btn-sm" id="removeLogoBtn" type="button">Remove Logo</button><small>PNG, JPG or SVG up to 1 MB. Without a logo, the first letter is shown.</small></div>
           </div>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label for="setPhone">Phone Number</label>
-            <input type="text" id="setPhone" placeholder="+91 98765 43210">
-          </div>
-          <div class="form-group">
-            <label for="setWhatsapp">WhatsApp Number (with country code)</label>
-            <input type="text" id="setWhatsapp" placeholder="919876543210">
-          </div>
+          <div class="form-group"><label for="setPhone">Phone Number</label><input type="text" id="setPhone" placeholder="+91 98765 43210"></div>
+          <div class="form-group"><label for="setWhatsapp">WhatsApp Number (with country code)</label><input type="text" id="setWhatsapp" placeholder="919876543210"></div>
         </div>
-        <div class="form-group">
-          <label for="setAddress">Address</label>
-          <input type="text" id="setAddress" placeholder="Institute address">
+        <div class="form-row">
+          <div class="form-group"><label for="setAddress">Address</label><input type="text" id="setAddress" placeholder="Institute address"></div>
+          <div class="form-group"><label for="setHours">Opening Hours</label><input type="text" id="setHours" placeholder="Mon – Sat: 8:00 AM – 8:00 PM"></div>
         </div>
       </div>
       <div class="modal-foot">
         <button class="btn btn-danger-outline" id="modalResetBtn" type="button">Reset Demo</button>
-        <div class="modal-foot-right">
-          <button class="btn btn-outline" data-close-modal="customizeModal" type="button">Close</button>
-          <button class="btn btn-primary" id="saveSettingsBtn" type="button">Save Changes</button>
-        </div>
+        <div class="modal-foot-right"><button class="btn btn-outline" data-close-modal="customizeModal" type="button">Close</button><button class="btn btn-primary" id="saveSettingsBtn" type="button">Save Changes</button></div>
       </div>
     </div>
   </div>
 
-  <!-- Add / Edit Student -->
+  <!-- ================= ADD / EDIT STUDENT ================= -->
   <div class="modal-backdrop" id="studentModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
-      <div class="modal-head">
-        <h2 id="studentModalTitle">Add Student</h2>
-        <button class="modal-close" data-close-modal="studentModal" type="button" aria-label="Close">×</button>
-      </div>
+      <div class="modal-head"><h2 id="studentModalTitle">Add Student</h2><button class="modal-close" data-close-modal="studentModal" type="button" aria-label="Close">×</button></div>
       <form id="studentForm" novalidate>
         <div class="modal-body">
           <input type="hidden" id="stuEditId">
@@ -716,30 +788,27 @@
             <div class="form-group"><label for="stuFormPhone">Mobile <span class="req">*</span></label><input type="tel" id="stuFormPhone" inputmode="numeric" maxlength="10"><span class="field-error" id="err-stuFormPhone"></span></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label for="stuFormClass">Class <span class="req">*</span></label><select id="stuFormClass"><option value="">Select</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Dropper</option></select><span class="field-error" id="err-stuFormClass"></span></div>
+            <div class="form-group"><label for="stuFormClass">Class <span class="req">*</span></label><select id="stuFormClass"><option value="">Select</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Class 12 / Dropper</option><option>Dropper</option></select><span class="field-error" id="err-stuFormClass"></span></div>
             <div class="form-group"><label for="stuFormCourse">Course <span class="req">*</span></label><select id="stuFormCourse"></select><span class="field-error" id="err-stuFormCourse"></span></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label for="stuFormTotal">Total Fee (₹) <span class="req">*</span></label><input type="number" id="stuFormTotal" min="0" step="100"><span class="field-error" id="err-stuFormTotal"></span></div>
             <div class="form-group"><label for="stuFormPaid">Paid Fee (₹) <span class="req">*</span></label><input type="number" id="stuFormPaid" min="0" step="100"><span class="field-error" id="err-stuFormPaid"></span></div>
           </div>
-          <div class="form-group"><label for="stuFormGuardian">Parent / Guardian</label><input type="text" id="stuFormGuardian"></div>
+          <div class="form-row">
+            <div class="form-group"><label for="stuFormGuardian">Parent / Guardian</label><input type="text" id="stuFormGuardian"></div>
+            <div class="form-group"><label for="stuFormDue">Due Date</label><input type="text" id="stuFormDue" placeholder="e.g. 15 Jan 2027"></div>
+          </div>
         </div>
-        <div class="modal-foot">
-          <button class="btn btn-outline" data-close-modal="studentModal" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Save Student</button>
-        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="studentModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Student</button></div>
       </form>
     </div>
   </div>
 
-  <!-- Add / Edit Course -->
+  <!-- ================= ADD / EDIT COURSE ================= -->
   <div class="modal-backdrop" id="courseModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
-      <div class="modal-head">
-        <h2 id="courseModalTitle">Add Course</h2>
-        <button class="modal-close" data-close-modal="courseModal" type="button" aria-label="Close">×</button>
-      </div>
+      <div class="modal-head"><h2 id="courseModalTitle">Add Course</h2><button class="modal-close" data-close-modal="courseModal" type="button" aria-label="Close">×</button></div>
       <form id="courseForm" novalidate>
         <div class="modal-body">
           <input type="hidden" id="courseEditId">
@@ -752,33 +821,51 @@
             <div class="form-group"><label for="courseFormDuration">Duration <span class="req">*</span></label><input type="text" id="courseFormDuration" placeholder="e.g. 8 Months"><span class="field-error" id="err-courseFormDuration"></span></div>
             <div class="form-group"><label for="courseFormTiming">Batch Timing <span class="req">*</span></label><input type="text" id="courseFormTiming" placeholder="e.g. Mon–Sat, 4:00 PM – 6:30 PM"><span class="field-error" id="err-courseFormTiming"></span></div>
           </div>
-          <div class="form-group"><label for="courseFormSyllabus">Syllabus (one topic per line) <span class="req">*</span></label><textarea id="courseFormSyllabus" rows="4" placeholder="Mechanics&#10;Thermodynamics&#10;Optics"></textarea><span class="field-error" id="err-courseFormSyllabus"></span></div>
-          <div class="form-group"><label for="courseFormDesc">Short Description</label><input type="text" id="courseFormDesc" placeholder="One line about this course"></div>
+          <div class="form-group"><label for="courseFormSyllabus">Syllabus (one topic per line) <span class="req">*</span></label><textarea id="courseFormSyllabus" rows="4"></textarea><span class="field-error" id="err-courseFormSyllabus"></span></div>
+          <div class="form-row">
+            <div class="form-group"><label for="courseFormDesc">Short Description</label><input type="text" id="courseFormDesc"></div>
+            <div class="form-group"><label for="courseFormBadge">Badge</label><input type="text" id="courseFormBadge" placeholder="e.g. New Batch"></div>
+          </div>
         </div>
-        <div class="modal-foot">
-          <button class="btn btn-outline" data-close-modal="courseModal" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Save Course</button>
-        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="courseModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Course</button></div>
       </form>
     </div>
   </div>
 
-  <!-- View Note -->
-  <div class="modal-backdrop" id="noteModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
-      <div class="modal-head">
-        <div><h2 id="noteModalTitle">Study Note</h2><p id="noteModalMeta"></p></div>
-        <button class="modal-close" data-close-modal="noteModal" type="button" aria-label="Close">×</button>
-      </div>
-      <div class="modal-body"><div class="note-content" id="noteModalBody"></div></div>
-      <div class="modal-foot">
-        <button class="btn btn-outline" data-close-modal="noteModal" type="button">Close</button>
-        <button class="btn btn-primary" id="printNoteBtn" type="button">Print / Save Note</button>
-      </div>
+  <!-- ================= VIEW STUDENT ================= -->
+  <div class="modal-backdrop" id="studentViewModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="viewStudentTitle">
+      <div class="modal-head"><h2 id="viewStudentTitle">Student Details</h2><button class="modal-close" data-close-modal="studentViewModal" type="button" aria-label="Close">×</button></div>
+      <div class="modal-body" id="studentViewBody"></div>
+      <div class="modal-foot"><button class="btn btn-outline" data-close-modal="studentViewModal" type="button">Close</button></div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- ================= RECORD PAYMENT ================= -->
+  <div class="modal-backdrop" id="paymentModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+      <div class="modal-head"><h2 id="paymentModalTitle">Record Fee Payment</h2><button class="modal-close" data-close-modal="paymentModal" type="button" aria-label="Close">×</button></div>
+      <form id="paymentForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="payStudentId">
+          <p id="payStudentInfo" class="notice"></p>
+          <div class="form-group"><label for="payAmount">Amount Received (₹) <span class="req">*</span></label><input type="number" id="payAmount" min="1" step="100"><span class="field-error" id="err-payAmount"></span></div>
+          <div class="form-group"><label for="payMode">Payment Mode</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div>
+        </div>
+        <div class="modal-foot"><button class="btn btn-outline" data-close-modal="paymentModal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save Payment</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= VIEW NOTE ================= -->
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head"><div><h2 id="noteModalTitle">Study Note</h2><p id="noteModalMeta"></p></div><button class="modal-close" data-close-modal="noteModal" type="button" aria-label="Close">×</button></div>
+      <div class="modal-body"><div class="note-content" id="noteModalBody"></div></div>
+      <div class="modal-foot"><button class="btn btn-outline" data-close-modal="noteModal" type="button">Close</button><button class="btn btn-primary" id="printNoteBtn" type="button">Print / Save Note</button></div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <script src="data.js"></script>
